@@ -1,0 +1,232 @@
+{
+  "stamp": "2026-11-28_0022",
+  "title": "15 शिकायतें, कटी चोटियां और कोई हमलावर नहीं",
+  "style": "documentary",
+  "retention_plan": {
+    "core_question": "जब शिकायतें, चक्कर और कटी हुई चोटियां सामने थीं, तो पुलिस को कोई हमलावर क्यों नहीं मिला?",
+    "viewer_assumption": "इतनी मिलती-जुलती शिकायतें हों, तो जरूर कोई गैंग या एक अपराधी होगा।",
+    "first_reversal": "रिकॉर्ड में कटे बाल और शिकायतें थीं, लेकिन किसी एक इंसान तक ले जाने वाला पक्का सबूत नहीं था।",
+    "main_reveal": "उपलब्ध रिपोर्टों में सबसे मजबूत समझ यह बनी कि फैला डर और एक जैसे लक्षण मास साइकोजेनिक इलनेस जैसा पैटर्न हो सकते हैं। लेकिन यह थ्योरी हर कटी चोटी का तरीका साबित नहीं करती।",
+    "main_reveal_scene": 4,
+    "open_loops": [
+      {
+        "question": "क्या सच में कोई गैंग गांवों में घूम रहा था?",
+        "opens_scene": 1,
+        "partial_scene": 4,
+        "closes_scene": 10
+      },
+      {
+        "question": "अगर हमलावर नहीं मिला, तो बाल कटे कैसे?",
+        "opens_scene": 2,
+        "partial_scene": 8,
+        "closes_scene": 12
+      }
+    ]
+  },
+  "beats": [
+    {
+      "n": 1,
+      "title": "होश खुला तो चोटी फर्श पर थी",
+      "start": 0.0,
+      "end": 28.73,
+      "visualMode": "ai_image",
+      "visualRole": "experience",
+      "narrativeRole": "hook",
+      "rewardType": "fact",
+      "rewardStrength": 0.96,
+      "questionOut": "अगर कोई घर में आया था, तो उसे किसी ने देखा क्यों नहीं?",
+      "delivery": "hook",
+      "assets": [
+        "image:stock",
+        "image:stock"
+      ]
+    },
+    {
+      "n": 2,
+      "title": "मेवात से आईं कम से कम 15 शिकायतें",
+      "start": 28.48,
+      "end": 62.34,
+      "visualMode": "stat",
+      "visualRole": "measurement",
+      "narrativeRole": "context",
+      "rewardType": "partial_answer",
+      "rewardStrength": 0.88,
+      "questionOut": "क्या इन 15 मामलों में किसी ने हमलावर का चेहरा बताया?",
+      "delivery": "calm",
+      "assets": [
+        "video:stock",
+        "image:stock"
+      ]
+    },
+    {
+      "n": 3,
+      "title": "सबको गैंग पर शक था",
+      "start": 62.09,
+      "end": 96.93,
+      "visualMode": "broll",
+      "visualRole": "explanation",
+      "narrativeRole": "question",
+      "rewardType": "contradiction",
+      "rewardStrength": 0.91,
+      "questionOut": "फिर डर के बीच लोगों ने बाहर किसे देखना शुरू किया?",
+      "delivery": "calm",
+      "assets": [
+        "image:stock",
+        "image:stock"
+      ]
+    },
+    {
+      "n": 4,
+      "title": "डर वाला पैटर्न सामने आया",
+      "start": 96.68,
+      "end": 141.06,
+      "visualMode": "ai_image",
+      "visualRole": "experience",
+      "narrativeRole": "main_reveal",
+      "rewardType": "partial_answer",
+      "rewardStrength": 1.0,
+      "questionOut": "अगर डर ने लक्षणों को बढ़ाया, तो फर्श पर पड़ी कटी चोटी का जवाब क्या है?",
+      "delivery": "reveal",
+      "assets": [
+        "image:stock",
+        "image:stock"
+      ]
+    },
+    {
+      "n": 5,
+      "title": "गैंग वाली थ्योरी कहाँ अटकी?",
+      "start": 140.81,
+      "end": 178.99,
+      "visualMode": "broll",
+      "visualRole": "explanation",
+      "narrativeRole": "escalation",
+      "rewardType": "contradiction",
+      "rewardStrength": 0.94,
+      "questionOut": "तो चक्कर और बेहोशी जैसे एक जैसे लक्षण आखिर क्या बता रहे थे?",
+      "delivery": "calm",
+      "assets": [
+        "image:stock",
+        "image:stock"
+      ]
+    },
+    {
+      "n": 6,
+      "title": "शिकायतों में एक जैसा पैटर्न",
+      "start": 178.74,
+      "end": 212.31,
+      "visualMode": "evidence",
+      "visualRole": "measurement",
+      "narrativeRole": "evidence",
+      "rewardType": "evidence",
+      "rewardStrength": 0.9,
+      "questionOut": "क्या भारत में पहले भी डर ने लोगों को एक जैसे लक्षण महसूस कराए हैं?",
+      "delivery": "calm",
+      "assets": [
+        "image:stock",
+        "image:stock"
+      ]
+    },
+    {
+      "n": 7,
+      "title": "दिल्ली का पुराना डर",
+      "start": 212.06,
+      "end": 250.13,
+      "visualMode": "broll",
+      "visualRole": "explanation",
+      "narrativeRole": "comparison",
+      "rewardType": "comparison",
+      "rewardStrength": 0.85,
+      "questionOut": "लेकिन इस थ्योरी के सामने फर्श पर पड़ी कटी चोटी का जवाब क्या है?",
+      "delivery": "calm",
+      "assets": [
+        "image:stock",
+        "image:stock"
+      ]
+    },
+    {
+      "n": 8,
+      "title": "जहाँ डर वाली थ्योरी अधूरी पड़ती है",
+      "start": 249.88,
+      "end": 290.39,
+      "visualMode": "ai_image",
+      "visualRole": "experience",
+      "narrativeRole": "mini_reveal",
+      "rewardType": "contradiction",
+      "rewardStrength": 0.98,
+      "questionOut": "तो रिकॉर्ड के हिसाब से सबसे मजबूत जवाब क्या बचता है?",
+      "delivery": "reveal",
+      "assets": [
+        "image:stock",
+        "image:stock"
+      ]
+    },
+    {
+      "n": 9,
+      "title": "रिकॉर्ड का सबसे मजबूत जवाब",
+      "start": 290.14,
+      "end": 334.63,
+      "visualMode": "stat",
+      "visualRole": "measurement",
+      "narrativeRole": "evidence",
+      "rewardType": "partial_answer",
+      "rewardStrength": 0.95,
+      "questionOut": "अगर आरोपी नहीं मिला, तो क्या पुलिस के लिए केस यहीं खत्म हो जाता है?",
+      "delivery": "reveal",
+      "assets": [
+        "image:stock",
+        "image:stock"
+      ]
+    },
+    {
+      "n": 10,
+      "title": "अफवाह भी केस बदल देती है",
+      "start": 334.38,
+      "end": 366.34,
+      "visualMode": "broll",
+      "visualRole": "explanation",
+      "narrativeRole": "implication",
+      "rewardType": "consequence",
+      "rewardStrength": 0.87,
+      "questionOut": "फिर पुलिस किस बात को कभी साफ तौर पर नहीं कह सकी?",
+      "delivery": "calm",
+      "assets": [
+        "image:stock",
+        "image:stock"
+      ]
+    },
+    {
+      "n": 11,
+      "title": "दो सच, एक अधूरी फ़ाइल",
+      "start": 366.09,
+      "end": 402.82,
+      "visualMode": "broll",
+      "visualRole": "experience",
+      "narrativeRole": "partial_answer",
+      "rewardType": "partial_answer",
+      "rewardStrength": 0.91,
+      "questionOut": "तो इस फ़ाइल में आखिरी खुला सवाल क्या बचता है?",
+      "delivery": "calm",
+      "assets": [
+        "image:stock",
+        "image:stock"
+      ]
+    },
+    {
+      "n": 12,
+      "title": "वही चोटी, वही खुला सवाल",
+      "start": 402.57,
+      "end": 438.48,
+      "visualMode": "ai_image",
+      "visualRole": "experience",
+      "narrativeRole": "conclusion",
+      "rewardType": "consequence",
+      "rewardStrength": 0.98,
+      "questionOut": "",
+      "delivery": "calm",
+      "assets": [
+        "image:stock",
+        "image:stock"
+      ]
+    }
+  ]
+}
