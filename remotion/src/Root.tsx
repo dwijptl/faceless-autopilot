@@ -3,6 +3,7 @@ import {Composition} from 'remotion';
 import {Main} from './Main';
 import {ShortMain} from './ShortMain';
 import {Thumb} from './Thumb';
+import type {CaseGraphicData} from './casefile';
 
 const FALLBACK = {
   fps: 30,
@@ -36,6 +37,7 @@ const FALLBACK = {
       impactStart: 0,
       visualMode: 'broll',
       stat: {} as {value?: number; suffix?: string; label?: string},
+      caseGraphic: {} as CaseGraphicData,
       map: {} as {
         world?: string;
         region?: string;
@@ -47,7 +49,7 @@ const FALLBACK = {
       audioDuration: 5,
       assets: [] as {
         path: string; kind: string; duration?: number; ai?: boolean;
-        family?: string; sourcePolicy?: string;
+        family?: string; sourcePolicy?: string; source?: string;
       }[],
       visualBeats: [] as {
         start: number; duration: number; cue?: string; purpose?: string;
@@ -55,7 +57,7 @@ const FALLBACK = {
         searchTerms?: string[];
         assets: {
           path: string; kind: string; duration?: number; ai?: boolean;
-          family?: string; sourcePolicy?: string;
+          family?: string; sourcePolicy?: string; source?: string;
         }[];
       }[],
     },

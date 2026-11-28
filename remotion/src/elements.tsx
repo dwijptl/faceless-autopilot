@@ -23,8 +23,111 @@ export const bodyFamily = (style?: StylePack): string =>
 
 type Asset = {
   path: string; kind: string; duration?: number; ai?: boolean;
-  family?: string; sourcePolicy?: string;
+  family?: string; sourcePolicy?: string; source?: string;
 };
+
+const ARCHIVE_LABELS: Record<string, string> = {
+  wikimedia: 'Wikimedia Commons',
+  loc: 'Library of Congress',
+  ia_image: 'Internet Archive',
+  ia_film: 'Internet Archive',
+  nasa: 'NASA',
+};
+export const isArchival = (a?: Asset): boolean =>
+  Boolean(a?.source && ARCHIVE_LABELS[a.source]);
+
+// ── Archival print: a real record shown whole, never cropped ───────────
+// Period photographs, newspaper pages and documents keep their full frame:
+// a soft blurred copy fills the screen and the record sits on top as a
+// physical print with a paper border, a hint of rotation and a slow push.
+export const ArchivalPhoto: React.FC<{
+  src: string;
+  durationInFrames: number;
+  seed: string;
+}> = ({src, durationInFrames, seed}) => {
+  const frame = useCurrentFrame();
+  const {width, height} = useVideoConfig();
+  const t = frame / Math.max(durationInFrames, 1);
+  const rot = (random(`ar-${seed}`) - 0.5) * 2.4;
+  const dx = (random(`ax-${seed}`) - 0.5) * 36;
+  const dy = (random(`ay-${seed}`) - 0.5) * 22;
+  const scale = interpolate(t, [0, 1], [1.0, 1.07]);
+  const enter = interpolate(frame, [0, 10], [0, 1],
+    {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const border = Math.round(Math.min(width, height) * 0.012);
+  return (
+    <AbsoluteFill style={{overflow: 'hidden', backgroundColor: '#0b0b0b'}}>
+      <Img src={src} style={{
+        position: 'absolute', width: '100%', height: '100%', objectFit: 'cover',
+        filter: 'blur(30px) brightness(0.36) saturate(0.55)',
+        transform: `scale(${1.18 + 0.04 * t})`,
+      }} />
+      <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center'}}>
+        <div style={{
+          padding: border, backgroundColor: '#ECE6D8',
+          boxShadow: '0 30px 80px rgba(0,0,0,0.75), 0 6px 18px rgba(0,0,0,0.6)',
+          transform: `translate(${dx * t}px, ${dy * t}px) rotate(${rot}deg) scale(${scale * (0.985 + 0.015 * enter)})`,
+          display: 'flex',
+        }}>
+          <Img src={src} style={{
+            display: 'block',
+            maxWidth: Math.round(width * 0.8),
+            maxHeight: Math.round(height * 0.8),
+            objectFit: 'contain',
+            filter: 'sepia(0.12) contrast(1.04)',
+          }} />
+        </div>
+      </AbsoluteFill>
+    </AbsoluteFill>
+  );
+};
+
+// small citation in the corner of every archival shot — credibility on screen
+const SourceTag: React.FC<{source?: string; style: StylePack}> = ({source, style}) => {
+  const {width, height} = useVideoConfig();
+  const s = Math.max(width, height) / 1920;
+  const label = source ? ARCHIVE_LABELS[source] : '';
+  if (!label) return null;
+  return (
+    <div style={{
+      position: 'absolute', left: 44 * s, top: 38 * s,
+      fontFamily: stackFor('CourierPrime'), fontSize: 20 * s, fontWeight: 700,
+      color: 'rgba(255,255,255,0.82)', letterSpacing: 1.5 * s,
+      textShadow: '0 2px 6px rgba(0,0,0,0.95)',
+      display: 'flex', alignItems: 'center', gap: 10 * s,
+    }}>
+      <span style={{width: 18 * s, height: 2 * s, backgroundColor: style.accent,
+        display: 'inline-block'}} />
+      {`ARCHIVE · ${label.toUpperCase()}`}
+    </div>
+  );
+};
+
+// ── Film grain: one static SVG noise tile, offset every frame ──────────
+const GRAIN_URI = `url("data:image/svg+xml;utf8,${encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" width="220" height="220">' +
+  '<filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.9" ' +
+  'numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>' +
+  '<rect width="100%" height="100%" filter="url(#n)"/></svg>')}")`;
+
+export const FilmGrain: React.FC<{opacity?: number}> = ({opacity = 0.07}) => {
+  const frame = useCurrentFrame();
+  const x = Math.floor(random(`gx-${frame}`) * 220);
+  const y = Math.floor(random(`gy-${frame}`) * 220);
+  return (
+    <AbsoluteFill style={{
+      pointerEvents: 'none', opacity, mixBlendMode: 'overlay',
+      backgroundImage: GRAIN_URI, backgroundSize: '220px 220px',
+      backgroundPosition: `${x}px ${y}px`,
+    }} />
+  );
+};
+
+// cool shadows / neutral highlights — the single case-file look
+export const CaseTint: React.FC = () => (
+  <AbsoluteFill style={{pointerEvents: 'none', mixBlendMode: 'soft-light',
+    backgroundColor: 'rgba(28, 46, 72, 0.32)'}} />
+);
 type VisualBeat = {
   start: number; duration: number; assets: Asset[];
   fromFrame?: number; durationFrames?: number;
@@ -208,6 +311,9 @@ export const SceneVisual: React.FC<{
             {s.asset.kind === 'video' ? (
               <VideoShot asset={s.asset} shotFrames={s.frames} fps={fps}
                 seed={`${sceneN}-${s.idx}`} />
+            ) : isArchival(s.asset) ? (
+              <ArchivalPhoto src={staticFile(s.asset.path)}
+                durationInFrames={s.frames} seed={`${sceneN}-${s.idx}`} />
             ) : s.asset.ai ? (
               <ParallaxKenBurns src={staticFile(s.asset.path)}
                 durationInFrames={s.frames} seed={`${sceneN}-${s.idx}`}
@@ -224,6 +330,7 @@ export const SceneVisual: React.FC<{
                 letterSpacing: 1.2,
                 textShadow: '0 2px 6px rgba(0,0,0,0.95)'}}>दृश्य पुनर्निर्माण</div>
             ) : null}
+            {isArchival(s.asset) ? <SourceTag source={s.asset.source} style={style} /> : null}
           </Sequence>
         ))}
       </AbsoluteFill>

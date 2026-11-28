@@ -14,6 +14,10 @@ type FontModule = {
 const LOADERS: Record<string, () => FontModule> = {
   Mukta: () => require('@remotion/google-fonts/Mukta'),
   NotoSansDevanagari: () => require('@remotion/google-fonts/NotoSansDevanagari'),
+  // case-file graphics: official-record serif, typewriter, handwritten notes
+  NotoSerifDevanagari: () => require('@remotion/google-fonts/NotoSerifDevanagari'),
+  CourierPrime: () => require('@remotion/google-fonts/CourierPrime'),
+  Kalam: () => require('@remotion/google-fonts/Kalam'),
 };
 
 export const FONT_MODULES = Object.keys(LOADERS);

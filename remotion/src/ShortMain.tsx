@@ -15,7 +15,8 @@ import {fade} from '@remotion/transitions/fade';
 import type {Manifest} from './Root';
 import {MapZoom} from './Map';
 import {getStyle} from './styles';
-import {CaptionsLayer, SceneVisual, SfxLayer, Watermark} from './elements';
+import {CaptionsLayer, CaseTint, FilmGrain, SceneVisual, SfxLayer, Watermark}
+  from './elements';
 import {NumberOverlay} from './Main';
 
 const MusicTrack: React.FC<{m: Manifest}> = ({m}) => {
@@ -114,6 +115,8 @@ export const ShortMain: React.FC<{manifest: Manifest}> = ({manifest: m}) => {
         durationInFrames={bridgeFrames}>
         <LoopBridge asset={m.scenes[0]?.assets?.[0]} fps={fps} />
       </Sequence>
+      <CaseTint />
+      <FilmGrain opacity={0.07} />
       <CaptionsLayer captions={m.captions} style={style}
         yFrac={m.captionY ?? 0.62} sizeBoost={1.04} />
       {m.watermarkPath ? (
