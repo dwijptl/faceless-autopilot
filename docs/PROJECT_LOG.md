@@ -37,6 +37,16 @@ lower thirds, CTAs, title treatments or visual-template fallbacks.
 
 ## Changelog
 
+**Nov 27 — Quality overhaul: archival-first case files (Claude).** Grounded
+case brief before the script (`research.py`); case-only prompt rules;
+FAILURES.md live/archived split; archival-first assets (Commons, Library of
+Congress, Internet Archive film/images — `archival.py`) with licence +
+relevance + archival vision checks; `ArchivalPhoto` framed-print render with
+source label; five word-synced case-file graphics (`remotion/src/casefile.tsx`);
+one case-file grade (tint, vignette, film grain); quieter sound grammar with
+graphic SFX; `storyboard.jpg` review sheet; hero shots + AI hero poses off;
+long-form cadence 1/week. See `docs/QUALITY_OVERHAUL.md`.
+
 **Sep 28 — Media-only presentation (Codex).** Removed the in-video motion
 template library, alternate caption skins, scene frames, cards, HUDs, CTAs,
 branded outro and programmatic fallback graphics. Long-form and Shorts now use
