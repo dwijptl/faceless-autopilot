@@ -1,20 +1,29 @@
-# Music folder (optional, recommended)
+# Music folder — the biggest free quality upgrade left
 
-Drop 5–15 background tracks here (`.mp3`/`.wav`/`.m4a`/`.ogg`) — each run picks one at
-random, loops it, and ducks it under the narration.
+**Right now this folder is empty**, so every video plays a numpy-synthesized
+ambient bed. Real scoring is roughly half of what makes a mystery documentary
+feel expensive. One 20-minute batch lasts months — each run picks a track at
+random, loops it and ducks it under the narration automatically (the voice
+always stays on top).
 
-**Where to get monetization-safe tracks ($0):**
+## What to download (YouTube Audio Library, $0, monetization-safe)
 
-1. Go to **studio.youtube.com → Audio Library** (needs your channel's Google login).
-2. Filter Genre: *Ambient / Cinematic*, Mood: *Calm / Inspirational*.
-3. Check the **License type** column — prefer tracks that don't require attribution.
-   If you use a **CC-BY** track, paste the artist credit into your video description
-   (the run's `metadata.md` reminds you).
-4. Download → upload the files to this folder via GitHub's web UI (**Add file → Upload files**).
+1. Open **studio.youtube.com → Audio Library** (your channel login).
+2. Filter **Genre: Cinematic** or **Ambient**, **Mood: Dark** or **Calm**.
+3. Prefer **"No attribution required"** in the License column. If you pick a
+   CC-BY track, paste its credit into the video description (the release
+   notes remind you).
+4. Pick **10–15 tracks** that are slow and textural: low drones, sparse
+   piano, soft pulses, tension beds. Avoid tracks with vocals, big drums or
+   melodies that compete with a Hindi voice.
+5. Upload them here: **Add file → Upload files** on GitHub.
+   Formats: `.mp3` `.wav` `.m4a` `.ogg`.
 
-No files here? Fine — videos render without music. Set `music.volume: 0` in
-`config.yaml` to disable music explicitly.
+Good search words inside the Audio Library: *suspense, investigation,
+noir, drone, tension, dark ambient, mystery, documentary*.
 
-> Why not automate music download too? YouTube's Audio Library has no public API, and its
-> terms require downloads through the official page. One manual batch of ~10 tracks lasts
-> months of runs.
+The release notes show a 🎵 banner whenever a video was rendered with the
+synthesized fallback, so you will notice if this folder is ever emptied.
+
+> Why not automate it? YouTube's Audio Library has no public API and its
+> terms require downloads through the official page.
