@@ -62,12 +62,12 @@ lasts months. Skipping is fine; videos just render without music.
 English both work; leave empty for auto). In ~30–60 min a release named
 `video-<date>_<time>` appears under **Releases**.
 
-Schedules (tuned for the Indian audience): long-form renders **Mon + Thu
+Schedules (tuned for the Indian audience): long-form renders **Thu
 10:30 AM IST** → review, then schedule the publish for **4–5:30 PM IST**
-(viewing peaks 6–8 PM). Shorts render **Tue/Wed/Fri/Sat 10:30 AM IST** →
-publish **6–8 PM IST** (scroll peaks 7–10 PM). That's 2 long + 4 shorts
-≈ 26 uploads/month — shorts funnel viewers to long-form, and each long
-video gets a clean 3-day browse window. Edit the cron lines in
+(viewing peaks 6–8 PM). Shorts render **Tue + Fri 10:30 AM IST** →
+publish **6–8 PM IST** (scroll peaks 7–10 PM). Since the 2026-11 quality
+overhaul: ONE long episode a week (quality over volume) plus Shorts that
+funnel viewers to it. Edit the cron lines in
 `.github/workflows/` to change.
 
 ---
@@ -108,9 +108,13 @@ Each release `video-YYYY-MM-DD_HHMM` contains:
   of front-page vacation clips. Raw terms remain as recall fallback.
 - **Plain captions** — clean white subtitles fade in and out without boxes,
   ribbons, karaoke effects or decorative treatments.
-- **Media-only presentation** — every scene stays on full-frame footage,
-  images or maps. Simple number emphasis and soft frame transitions are the
-  only visual additions.
+- **Case-file presentation** — archival records shown whole as framed
+  prints with an `ARCHIVE · SOURCE` label, five word-synced case-file
+  graphics (document, timeline, clue, quote, theory verdict), one unified
+  grade with film grain. See `docs/QUALITY_OVERHAUL.md`.
+- **Archival-first visuals** — every beat searches Wikimedia Commons, the
+  Library of Congress and Internet Archive newsreels before Pexels
+  (public-domain / CC BY / CC BY-SA only, credited in the release notes).
 - **Human-writing rules** — banned stock phrases ("did you know", "क्या आप
   जानते हैं"…), enforced sentence rhythm, one vivid named fact per scene;
   optional Claude script engine via `ANTHROPIC_API_KEY`.

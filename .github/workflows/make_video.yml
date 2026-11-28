@@ -2,10 +2,11 @@ name: Make Video
 
 on:
   schedule:
-    # Long-form case investigation: Mon + Thu 05:00 UTC = 10:30 AM IST.
+    # Long-form case investigation: Thu 05:00 UTC = 10:30 AM IST.
     # Render in the morning, review, publish 4-5:30 PM IST (peak 6-8 PM).
-    # Cadence: 2 long + 2 Shorts/week (docs/CASE_FILE_PIVOT.md).
-    - cron: "0 5 * * 1,4"
+    # 2026-11 quality overhaul: ONE excellent episode a week beats two
+    # average ones (docs/QUALITY_OVERHAUL.md). Add ",1" for Mondays again.
+    - cron: "0 5 * * 4"
   workflow_dispatch:
     inputs:
       topic:
@@ -93,6 +94,10 @@ jobs:
           fi
           extra=()
           [ -f "$OUTDIR/beats.json" ] && extra+=("$OUTDIR/beats.json")
+          for f in storyboard.jpg research_brief.json asset_credits.md \
+                   thumbnail_b.jpg thumbnail_c.jpg; do
+            [ -f "$OUTDIR/$f" ] && extra+=("$OUTDIR/$f")
+          done
           gh release create "video-$STAMP" \
             "$OUTDIR/final.mp4" \
             "$OUTDIR/captions.srt" \

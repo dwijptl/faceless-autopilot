@@ -34,7 +34,9 @@ import hero_shots                   # noqa: E402
 import mapgen                       # noqa: E402
 import postprocess                  # noqa: E402
 import quality_report as quality_mod  # noqa: E402
+import research                     # noqa: E402
 import script_gen                   # noqa: E402
+import storyboard                   # noqa: E402
 import sfx as sfx_mod               # noqa: E402
 import tts as tts_mod               # noqa: E402
 import visual_beats as visual_beats_mod  # noqa: E402
@@ -436,7 +438,7 @@ def _write_asset_credits(scenes: list[dict], outdir: str) -> str:
             credits.append(f"- {title_md} — {artist} — {license_md}".rstrip(" —"))
     if not credits:
         return ""
-    body = "### Wikimedia Commons credits\n\n" + "\n".join(credits) + "\n"
+    body = "### Archival credits\n\n" + "\n".join(credits) + "\n"
     with open(os.path.join(outdir, "asset_credits.md"), "w",
               encoding="utf-8") as f:
         f.write(body)
@@ -682,6 +684,42 @@ def _visual_beat_manifest(scene: dict, fps: int) -> list[dict]:
     return result
 
 
+def _case_graphic_timing(sc: dict, seconds: float) -> tuple[float, float]:
+    """(start, duration) of a scene's case graphic, word-synced to its cue.
+
+    The graphic enters on the first spoken word of `cue` (Sarvam STT word
+    times); without a match it enters ~22% into the scene. It never runs past
+    the scene and never starts in the final 2.5 seconds.
+    """
+    dur_total = float(sc.get("audio_duration", 0))
+    show = min(seconds, max(dur_total - 0.6, 0.0))
+    if show < 2.5:
+        return 0.0, 0.0
+    latest = max(dur_total - show - 0.3, 0.0)
+    graphic = sc.get("case_graphic") or {}
+
+    def norm(text) -> str:
+        return re.sub(r"[^\wऀ-ॿ]", "", str(text)).lower()
+
+    cue = [norm(w) for w in str(graphic.get("cue", "")).split() if norm(w)]
+    words = sc.get("word_times") or []
+    if cue and words:
+        normed = []
+        for item in words:
+            try:
+                normed.append((norm(item[0]), float(item[1])))
+            except (TypeError, ValueError, IndexError):
+                continue
+        for i in range(len(normed)):
+            window = [w for w, _ in normed[i:i + len(cue)]]
+            hits = sum(1 for a, b in zip(window, cue)
+                       if a and b and (a in b or b in a))
+            if hits >= max(1, (len(cue) + 1) // 2):
+                return round(min(max(normed[i][1] - 0.15, 0.0), latest), 3), \
+                    round(show, 3)
+    return round(min(dur_total * 0.22, latest), 3), round(show, 3)
+
+
 def main() -> None:
     t0 = time.time()
     tts_mod.reset_run_state()
@@ -740,8 +778,21 @@ def main() -> None:
 
     # shipped topics drive title-form / skeleton / topic-family rotation
     done_titles = script_gen._done_titles(done_file)
+    brief = research.case_brief(topic, cfg, gemini_key)
+    if brief:
+        with open(os.path.join(outdir, "research_brief.json"), "w",
+                  encoding="utf-8") as f:
+            json.dump(brief, f, indent=2, ensure_ascii=False)
     script = script_gen.generate_script(cfg, topic, gemini_key, learnings,
-                                        done=done_titles)
+                                        done=done_titles,
+                                        research_block=research.prompt_block(brief))
+    # every scene searches the archives; scenes the writer left without
+    # archive terms borrow the researched case-level terms (rotated)
+    case_terms = list(brief.get("archive_terms") or [])
+    for i, sc in enumerate(script.get("scenes", [])):
+        if not sc.get("archive_terms") and case_terms:
+            k = i % len(case_terms)
+            sc["archive_terms"] = (case_terms[k:] + case_terms[:k])[:3]
 
     # retention gate "block": stop BEFORE any voice/asset spend when the
     # story audit or word budget still fails after repairs. Default is
@@ -775,7 +826,7 @@ def main() -> None:
     # changes with the journey (establish -> action -> final)
     hero_poses: dict = {}
     hp = (script.get("hero_prompt") or "").strip()
-    if hp:
+    if hp and cfg.get("hero_poses", {}).get("enabled", True):
         pose_specs = [
             ("establish", "Establishing wide shot: the subject small against "
                           "its vast environment, sense of scale, the journey "
@@ -918,6 +969,9 @@ def main() -> None:
     usage_log["prompts"] = sorted(used_prompts)
     assets_mod.save_usage_log(log_path, usage_log)
     _validate_scene_assets(scenes)  # drop vanished/corrupt files before render
+    arch = assets_mod.archival_stats()
+    print(f"[archival] {arch['hits']} authentic records placed "
+          f"({arch['checks']} archival checks)")
     if hero_poses:
         _attach_hero(scenes, hero_poses)
 
@@ -937,6 +991,20 @@ def main() -> None:
 
     # 4b) sound design + dedicated thumbnail ------------------------------
     audio_seed = f"{script['title']}:{style}"
+    gfx_seconds = float(cfg.get("case_graphics", {}).get("seconds", 5.2))
+    for sc in scenes:
+        if sc.get("case_graphic") and cfg.get("case_graphics", {}).get(
+                "enabled", True):
+            g_start, g_dur = _case_graphic_timing(sc, gfx_seconds)
+            if g_dur > 0:
+                sc["case_graphic"]["start"] = g_start
+                sc["case_graphic"]["duration"] = g_dur
+                print(f"[gfx] scene {sc['n']}: {sc['case_graphic']['type']} "
+                      f"at +{g_start:.2f}s for {g_dur:.1f}s")
+            else:
+                sc["case_graphic"] = {}
+        else:
+            sc["case_graphic"] = {}
     sfx_events = sfx_mod.plan_events(scenes, cfg, workdir)
     music_automation = sfx_mod.plan_music_automation(scenes, cfg)
     music_path = pick_music(workdir, cfg, audio_seed, style)
@@ -1008,6 +1076,7 @@ def main() -> None:
             "title": sc.get("title", ""),
             "visualMode": sc.get("visual_mode", "broll"),
             "stat": sc.get("stat", {}) or {},
+            "caseGraphic": sc.get("case_graphic") or {},
             "map": sc.get("map_render") or {},
             "audioPath": os.path.basename(sc["audio_path"]),
             "audioDuration": round(sc["audio_duration"], 3),
@@ -1019,6 +1088,8 @@ def main() -> None:
     manifest_path = os.path.join(workdir, "props.json")
     with open(manifest_path, "w", encoding="utf-8") as f:
         json.dump(manifest, f, indent=2, ensure_ascii=False)
+    source_mix = storyboard.safe_build(manifest["manifest"], workdir,
+                                       os.path.join(outdir, "storyboard.jpg"))
 
     # 6) render ----------------------------------------------------------------
     final_path = os.path.join(outdir, "final.mp4")
@@ -1110,6 +1181,15 @@ def main() -> None:
     # 8) metadata ----------------------------------------------------------------
     n_ai = sum(1 for sc in scenes for a in sc["assets"] if a.get("ai"))
     commons_credits = _write_asset_credits(scenes, outdir)
+    music_missing = not music_path or music_path == "ambient_auto.wav"
+    music_banner = ("> 🎵 **No real music in `music/`** — this render used the "
+                    "synthesized ambient bed. Add 10-15 dark ambient tracks "
+                    "from the YouTube Audio Library (see `music/README.md`); "
+                    "it is the single biggest free quality upgrade.\n\n"
+                    if music_missing else "")
+    mix_total = max(sum((source_mix or {}).values()), 1)
+    mix_line = " · ".join(f"{k} {v * 100 // mix_total}%"
+                          for k, v in (source_mix or {}).items() if v) or "n/a"
     voice_line = tts_mod.ENGINE_USED or "unknown"
     fact_line = factcheck.markdown(fact_report)
     # gate modes: false = advisory · high_risk = block on unsupported
@@ -1182,10 +1262,10 @@ def main() -> None:
         + "\n\n" if retention_requires_review else "")
     meta = f"""## {script['title']}
 
-{voice_banner}{fact_banner}{audit_banner}{fallback_banner}{retention_banner}**Reliability:** Voice: {status_voice} | Captions: {caption_status} | Fact-check: {status_fact} | Quality: {status_quality} | Render audit: {status_audit} | Story: {status_retention}
+{voice_banner}{fact_banner}{audit_banner}{fallback_banner}{retention_banner}{music_banner}**Reliability:** Voice: {status_voice} | Captions: {caption_status} | Fact-check: {status_fact} | Quality: {status_quality} | Render audit: {status_audit} | Story: {status_retention}
 
 **Duration:** {duration / 60:.1f} min · **Scenes:** {len(scenes)} · **Style:** {style} ·
-**AI visuals:** {n_ai} · **Run:** {stamp} · **Renderer:** {used_engine} ·
+**AI visuals:** {n_ai} · **Visual sources:** {mix_line} (see `storyboard.jpg`) · **Run:** {stamp} · **Renderer:** {used_engine} ·
 **Voice:** {voice_line}
 
 ### Description (paste into YouTube — chapters + CTA + hashtags included)
@@ -1210,6 +1290,8 @@ def main() -> None:
 
 ### Checklist before uploading
 
+- [ ] Open `storyboard.jpg` (2 min): green = real archival records, blue =
+      stock, amber = AI. A good case episode is mostly green + blue
 - [ ] Watch the video once — you are the editor of record
 - [ ] Spot-check any specific numbers/claims in the narration
 - [ ] SCHEDULE the publish for 16:00–17:30 IST — Hindi long-form viewing
@@ -1222,15 +1304,18 @@ def main() -> None:
 - [ ] Occasionally drop fresh Studio analytics CSVs into analytics/ so the
       channel keeps learning
 
-*Assets: Pexels + licensed AI images{(' + Wikimedia Commons' if commons_credits else '')}. Voice: {voice_line}
-(your cloned Sarvam voice; Kokoro Apache-2.0 fallback). Visuals: full-frame
-media with plain captions and simple fades. Brand: SURAAGNAMA · सुरागनामा.*
+*Assets: archival records (Wikimedia Commons / Library of Congress / Internet Archive, credited above) + Pexels + labelled AI images. Voice: {voice_line}
+(your cloned Sarvam voice; Kokoro Apache-2.0 fallback). Visuals: archival-first
+documentary footage, case-file graphics, plain captions. Brand: SURAAGNAMA · सुरागनामा.*
 """
     with open(os.path.join(outdir, "metadata.md"), "w", encoding="utf-8") as f:
         f.write(meta)
 
     with open(os.path.join(outdir, "run_summary.json"), "w", encoding="utf-8") as f:
         json.dump({"draft_release": draft_release, "voice_fallback": voice_fallback,
+                   "visual_sources": source_mix,
+                   "archival": assets_mod.archival_stats(),
+                   "music": "library" if not music_missing else "synth_fallback",
                    "visual_fallback_review": visual_fallback_requires_review,
                    "voice": voice_line, "captions": caption_status,
                    "factcheck": fact_report,

@@ -171,8 +171,10 @@ render:
 # hook's first beat and the reveal scene (docs/HERO_SHOTS_SPEC.md).
 # QC-gated (vision_qc, free); a rejected clip ships its source still instead.
 hero_shots:
-  enabled: true            # live on the scheduled Make Video runs (fail-open:
-                           # any hero failure ships the still; $ cap below)
+  enabled: false           # 2026-11: OFF. AI video of a real case reads as
+                           # fabricated evidence and cost up to $1.20/video.
+                           # Hook/reveal now move via archival film, parallax
+                           # stills and case-file graphics ($0).
   model: "fal-ai/kling-video/v2.6/pro/image-to-video"
   fallback_model: "fal-ai/kling-video/v2.5-turbo/pro/image-to-video"
   max_per_video: 2         # hook + reveal
@@ -270,13 +272,16 @@ audio_mastering:
 sfx:                       # synthesized sound design (whoosh/riser/hit)
   enabled: true
   volume: 0.5
+  scene_whoosh: false      # calm-investigator grammar: no whoosh on every
+                           # cut; a low swell only into reveal/urgent scenes
 
 qc:
   visual_check: true       # Gemini vision sanity-checks every stock clip
                            # unchecked stock is rejected before the render
   frames: 3                # sample 20/50/80% of each stock clip, not just one frame
   max_upscale: 1.25        # reject obvious blur after portrait crop/upscale
-  max_requests_per_video: 72  # more exact-place/cultural checks before fallback
+  max_requests_per_video: 120 # archival lane adds checks; still well inside
+                              # Gemini's free daily quota
   render_audit_required: true  # skipped/errored audit is INDETERMINATE and
                                # drafts the release instead of claiming clean
 
@@ -297,3 +302,36 @@ factcheck:
   batch_size: 8            # three smaller grounded reviews beat one shallow pass
   gate: true               # ANY unsupported public claim drafts the release
   required: true           # provider failure is indeterminate, never "clean"
+
+# ── 2026-11 quality overhaul (docs/QUALITY_OVERHAUL.md) ─────────────────
+# Real cases are told with real records. Every beat searches public-domain
+# archives (Wikimedia Commons, Library of Congress, Internet Archive film +
+# images) BEFORE Pexels; each hit must pass a relevance pre-filter, a
+# license filter (PD / CC0 / CC BY / CC BY-SA only — never NC/ND) and an
+# archival-aware vision check. All free, keyless and fail-open.
+archival:
+  enabled: true
+  first: true                       # archival before stock on every beat
+  providers: ["commons", "loc", "ia_film", "ia_image"]
+  max_vision_checks_per_video: 45   # budget for this lane inside qc above
+  max_still_upscale: 1.9            # stills render framed (contain), not cropped
+  max_film_upscale: 2.4             # period film grain is part of the look
+
+# Grounded case brief BEFORE the script (one free Gemini + Google Search call):
+# dated timeline, people/roles, evidence, theories with their problems, what
+# stays unexplained, archive search terms. Saved as research_brief.json.
+research:
+  enabled: true
+
+# Case-file graphics — the channel's visual signature (document, timeline,
+# clue tag, witness quote, theory verdict). 3-6 per video, word-synced to the
+# narration, each on screen ~5s over dimmed footage.
+case_graphics:
+  enabled: true
+  seconds: 5.2
+
+# AI "hero pose" stills of the case anchor at hook/reveal/payoff. Off: real
+# archival records + the FLUX premium hook carry those beats honestly now.
+hero_poses:
+  enabled: false
+

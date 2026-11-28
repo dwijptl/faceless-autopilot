@@ -23,9 +23,13 @@ const DOCUMENTARY: StylePack = {
   bg: '#000000',
   fontHeading: 'Mukta',
   fontBody: 'Mukta',
+  // ONE case-file grade over every source (stock, archival, AI) so a Pexels
+  // clip, a 1959 photograph and a FLUX still read as one film: slightly
+  // desaturated, firmer contrast, cool shadows, soft vignette, fine grain.
   gradeOverlay:
-    'linear-gradient(180deg, rgba(0,0,0,0.02) 0%, rgba(0,0,0,0.10) 100%)',
-  visualFilter: 'saturate(1.02) contrast(1.02)',
+    'radial-gradient(ellipse 85% 80% at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.46) 100%), ' +
+    'linear-gradient(180deg, rgba(0,0,0,0.10) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 62%, rgba(0,0,0,0.38) 100%)',
+  visualFilter: 'saturate(0.84) contrast(1.08) brightness(0.98)',
   motion: {kenBurns: 0.8},
 };
 
