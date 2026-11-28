@@ -1,45 +1,46 @@
 # FAILURES.md — permanent production failure registry
 
-> Every entry here is injected into ALL topic/script prompts as a hard rule
-> (see `script_gen.load_learnings`). When a review finds a new failure class,
-> add ONE short entry: what went wrong → the rule that prevents it.
-> Keep entries general (failure *classes*, not one-off notes).
+> Everything ABOVE the "Archived" heading is injected into ALL topic/script
+> prompts as a hard rule (see `script_gen.load_learnings`). When a review
+> finds a new failure class, add ONE short entry: what went wrong → the rule
+> that prevents it. Keep entries general (failure *classes*, not one-off
+> notes). Rules that no longer apply to the current channel format move
+> below "Archived" so they stop steering the writer.
 
-1. **Scuba diver in an unprotected-human premise** (Mariana long-form).
-   Rule: the scenario's protagonist must never be depicted by stock footage
-   of equipped/different humans — hero image carries protagonist beats;
-   forbidden_visuals must list premise-breaking equipment.
+1. **Metaphorical/comical stock for abstract ideas** (coffee poured on ice
+   for "unavailable water"; a gauge that resembled a toilet).
+   Rule: abstract ideas get a case-file graphic (document, timeline, clue,
+   theory) or a real record — never a literal-object metaphor from stock.
 
-2. **Mixed hypothetical scenarios** (oxygen short: atmospheric O₂ loss shown
-   with all-oxygen-atoms consequences like "concrete turns to dust").
-   Rule: one interpretation chosen in scene 1; every consequence derives from
-   it; state the boundary when it sharpens the hook.
+2. **Static graphic dominating the frame for 10+ seconds.**
+   Rule: graphics are impact moments (~5 s) that SHOW what the narrator says;
+   footage and archival records carry the scene.
 
-3. **Overstated physics** (Mariana: "pressure flattens the whole body").
-   Rule: bodies are mostly water; pressure catastrophically affects GAS-FILLED
-   spaces first (ears, sinuses, lungs). Name the mechanism precisely; use
-   "अनुमान/लगभग" hedging when simplifying.
-
-4. **Metaphorical/comical stock for abstract mechanisms** (coffee poured on
-   ice for "unavailable water"; gauge that resembled a toilet).
-   Rule: abstract mechanisms get diagrams/graphics (stat/card/glass/map),
-   never literal-object metaphors from stock libraries.
-
-5. **Static graphic dominating the frame for 10+ seconds** (कंक्रीट = धूल card).
-   Rule: overlay graphics are impact moments (~3-5s), footage carries scenes;
-   never let a text card be the only visual state for a long stretch.
-
-6. **Undelivered runtime** (6:00 target rendered 4:38; 28s short rendered 38s).
+3. **Undelivered runtime** (6:00 target rendered 4:38; 28 s short rendered 38 s).
    Rule: respect the HARD RANGE word budgets; the word count IS the runtime.
 
-7. **Solid accent-colored caption boxes on every line** (noir chip captions:
-   bright amber box + black text throughout the Mariana video and shorts).
-   Rule: captions default CALM — white karaoke words on a translucent dark
-   scrim; the brand accent appears only on the active word, thin rules, the
-   metric counter and impact graphics. When everything shouts, nothing does.
+4. **Factually wrong packaging or tease** (a "Venus vaporizes iron" outro).
+   Rule: titles, thumbnail text and any tease follow the same fact
+   discipline as narration — the correct comparison for the number, and
+   nothing the video cannot prove.
 
-8. **Factually wrong next-video tease** (Mariana outro: "Venus vaporizes
-   iron" — Venus ~467°C melts lead; iron boils near 3,000°C).
-   Rule: the tease is narration like any other — same fact discipline, the
-   correct comparison for the number, and it must describe next_tease_topic,
-   which the pipeline locks in as the next episode.
+5. **Generic stock standing in for a real case** (any snowy mountain for
+   Dyatlov Pass, any ship for a named vessel).
+   Rule: named people, vessels, places and documents are searched in the
+   archives first (archive_terms); stock may show the environment, never
+   pretend to be the specific record.
+
+6. **A graphic that says more than the voice.**
+   Rule: every word and number on a case graphic is spoken in that scene's
+   narration; AI images are atmosphere only and never presented as evidence.
+
+## Archived (science/what-if era — kept for history, not injected)
+
+- Scuba diver in an unprotected-human premise (Mariana long-form): the
+  protagonist must never be depicted by stock footage of equipped humans.
+- Mixed hypothetical scenarios (oxygen short): one interpretation, chosen in
+  scene 1, drives every consequence.
+- Overstated physics ("pressure flattens the whole body"): name the
+  mechanism precisely; hedge simplifications.
+- Solid accent-colored caption boxes on every line: captions stay calm and
+  plain; the accent colour is reserved for graphics.
