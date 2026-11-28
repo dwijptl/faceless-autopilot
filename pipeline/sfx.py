@@ -359,10 +359,35 @@ def plan_events(scenes: list[dict], cfg: dict, workdir: str) -> list[dict]:
         if i == 0:
             events.append({"path": pack["rumble"], "start": start,
                            "volume": round(base * 0.22, 3)})
-        if i > 0:  # transition whoosh into every scene
-            events.append({"path": pack[transitions[(i - 1) % len(transitions)]],
-                           "start": max(start - 0.18, 0.0),
-                           "volume": round(base * 0.85, 3)})
+        if i > 0:
+            if scfg.get("scene_whoosh", True):
+                events.append({"path": pack[transitions[(i - 1) % len(transitions)]],
+                               "start": max(start - 0.18, 0.0),
+                               "volume": round(base * 0.85, 3)})
+            elif sc.get("delivery") in ("reveal", "urgent"):
+                # calm investigator grammar: silence between ordinary scenes,
+                # a low swell only where the story actually turns
+                events.append({"path": pack["swell"],
+                               "start": max(start - 0.9, 0.0),
+                               "volume": round(base * 0.45, 3)})
+        graphic = sc.get("case_graphic") or {}
+        if graphic.get("duration"):
+            g0 = start + float(graphic.get("start", 0.0))
+            kind = graphic.get("type")
+            if kind in ("document", "quote"):
+                events.append({"path": pack["page_turn"], "start": g0,
+                               "volume": round(base * 0.55, 3)})
+            elif kind in ("clue", "theory"):
+                events.append({"path": pack["thud"], "start": g0 + 0.05,
+                               "volume": round(base * 0.6, 3)})
+            elif kind == "timeline":
+                for k in range(len(graphic.get("events") or [])):
+                    events.append({"path": pack["tick"],
+                                   "start": g0 + 0.45 + 0.55 * k,
+                                   "volume": round(base * 0.35, 3)})
+            if graphic.get("verdict") and kind in ("theory", "document"):
+                events.append({"path": pack["sub_hit"], "start": g0 + 1.55,
+                               "volume": round(base * 0.5, 3)})
         if mode == "stat":
             events.append({"path": pack["riser"],
                            "start": max(start - 1.35, 0.0),

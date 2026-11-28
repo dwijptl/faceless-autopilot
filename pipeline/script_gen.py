@@ -337,14 +337,12 @@ LANGUAGE — this channel speaks HINDI:
   Delhi uses with a friend, NOT शुद्ध/साहित्यिक/textbook Hindi. The viewer
   should never hit a word they'd have to look up.
 - USE English loanwords in Devanagari wherever urban speakers naturally do:
-  स्पेस, ग्रैविटी, यूनिवर्स, गैलेक्सी, एनर्जी, प्रेशर, टेम्परेचर, स्पीड,
-  ऑर्बिट, एस्ट्रोनॉट, साइंटिस्ट, ब्लैक होल, लाइट, सिग्नल, मशीन.
+  केस, फ़ाइल, रिपोर्ट, पुलिस, थ्योरी, पोस्टमॉर्टम, सबूत/एविडेंस, रिकॉर्ड,
+  सिग्नल, रेडियो, क्रू, कैप्टन, सर्च टीम, लोकेशन, टाइमलाइन, साइंटिस्ट.
 - BANNED textbook words → use the everyday word instead:
-  गुरुत्वाकर्षण→ग्रैविटी · आकाशगंगा→गैलेक्सी · परिक्रमा→ऑर्बिट/चक्कर ·
-  खगोलशास्त्री→साइंटिस्ट · अंतरिक्ष यात्री→एस्ट्रोनॉट · ऊष्मा→गर्मी ·
-  दाब→प्रेशर · प्रकाश वर्ष→लाइट ईयर · उत्सर्जित→बाहर फेंकता है ·
-  संकुचित→सिकुड़ता है · अभिकल्पना→आइडिया · अनुनाद→रेज़ोनेंस.
-  (ब्रह्मांड and वैज्ञानिक are fine — common speech.)
+  अन्वेषण→जांच · अभिलेख→रिकॉर्ड · परिकल्पना→थ्योरी · शव-परीक्षा→पोस्टमॉर्टम ·
+  अन्वेषक→जांच अधिकारी · प्रत्यक्षदर्शी→चश्मदीद · अभियान दल→टीम ·
+  उत्सर्जित→बाहर निकला · अभिकल्पना→आइडिया.
 - SELF-TEST for every line: would it sound natural in a WhatsApp voice note
   to a friend? If any word feels like a school textbook, replace it. Never
   write full English sentences — mix at the word level only.
@@ -377,22 +375,24 @@ BANNED (any language) — these instantly mark a script as AI:
 HOW A HUMAN NARRATOR ACTUALLY SOUNDS (write like this):
 - Rhythm is uneven ON PURPOSE: a 3-word punch. Then a longer flowing sentence
   that carries the viewer somewhere. Then a fragment. फिर एक सवाल।
-- The viewer is IN the story — address them as the traveller, repeatedly:
-  "अब आप 4,000 मीटर नीचे हैं। आपकी छाती पर 400 हाथियों का वज़न है।"
-  Use "आप" naturally several times per scene, not once per video.
+- The viewer works the case WITH the narrator: "अब ज़रा इस रिपोर्ट को देखिए।",
+  "आप भी यही सोच रहे होंगे… लेकिन यहां एक दिक्कत है।" Use "आप" naturally,
+  a few times per scene — as a fellow investigator, never as a tourist.
 - One breath before the big moment: a short quiet line right before a reveal
   ("और फिर... सिग्नल बदल गया।").
 - Small human asides are allowed once or twice per video ("सच कहूं तो मुझे भी
   यहीं यकीन नहीं हुआ था").
 - Numbers speak like a person: "करीब 92 बार" not "लगभग 92.0 बार का दबाव
   अनुभव होता है". Attach every big number to ONE thing the viewer can feel.
-- Real scientists, probes and missions may be NAMED in narration as
-  characters (कहानी के किरदार) — a named person makes evidence human. Never
-  show them via stock lookalikes; visuals stay environment/archive/AI.
+- Real investigators, witnesses and crew may be NAMED once as characters
+  (कहानी के किरदार) — a named person makes evidence human; afterwards use
+  their role. Never show them via stock lookalikes; visuals stay archival
+  records, places, documents and maps.
 - Every scene ends on a concrete image, place, number or question — never an
   abstraction or a summary.
 - Specificity beats breadth: one vivid, named fact per scene instead of three
-  vague claims. Voice: confident, a little amused, zero lecture tone.
+  vague claims. Voice: a calm investigator — quiet confidence, respect for
+  the people involved, zero sensationalism, zero lecture tone.
 """
 
 
@@ -523,6 +523,92 @@ def _normalize_evidence(raw) -> dict:
             "confidence": conf}
 
 
+CASE_GRAPHIC_TYPES = ("document", "timeline", "clue", "quote", "theory")
+THEORY_VERDICTS = ("टूटी", "कमज़ोर", "मज़बूत")
+
+
+def _digits(text) -> list[str]:
+    return re.findall(r"\d+", str(text))
+
+
+def _normalize_case_graphic(raw, narration: str = "") -> dict:
+    """Bound one case-file graphic and keep the screen honest.
+
+    Numbers and years on a graphic must be spoken somewhere in this scene's
+    narration (the fact-checker reviews narration, not graphics); a timeline
+    event or clue whose number the voice never says is dropped.
+    """
+    data = raw if isinstance(raw, dict) else {}
+    kind = str(data.get("type", "")).strip().lower()
+    if kind not in CASE_GRAPHIC_TYPES:
+        return {}
+    spoken = set(_digits(narration))
+
+    def said(text) -> bool:
+        return all(d in spoken for d in _digits(text))
+
+    title = str(data.get("title", "")).strip()[:60]
+    lines = [str(x).strip()[:90] for x in (data.get("lines") or [])
+             if str(x).strip()][:2]
+    lines = [ln for ln in lines if said(ln)]
+    out = {"type": kind,
+           "cue": str(data.get("cue", "")).strip()[:60],
+           "title": title if said(title) else "",
+           "lines": lines,
+           "source": str(data.get("source", "")).strip()[:70],
+           "date": str(data.get("date", "")).strip()[:20]}
+    if out["date"] and not said(out["date"]):
+        out["date"] = ""
+    if kind == "timeline":
+        events = []
+        for ev in (data.get("events") or [])[:5]:
+            if not isinstance(ev, dict):
+                continue
+            date = str(ev.get("date", "")).strip()[:16]
+            label = str(ev.get("label", "")).strip()[:40]
+            if date and label and said(date) and said(label):
+                events.append({"date": date, "label": label})
+        if len(events) < 2:
+            return {}
+        out["events"] = events
+    elif kind == "clue":
+        number = _int_or_none(data.get("number"))
+        if not number or number < 1 or str(number) not in spoken or not out["title"]:
+            return {}
+        out["number"] = number
+    elif kind == "theory":
+        verdict = str(data.get("verdict", "")).strip()
+        if not out["title"]:
+            return {}
+        out["verdict"] = verdict if verdict in THEORY_VERDICTS else ""
+    elif kind == "quote":
+        if not out["lines"]:
+            return {}
+    elif kind == "document":
+        if not (out["title"] or out["lines"]):
+            return {}
+        verdict = str(data.get("verdict", "")).strip()
+        if verdict in ("पुष्टि", "अनुमान", "विवादित"):
+            out["verdict"] = verdict
+    return out
+
+
+def _space_case_graphics(scenes: list) -> None:
+    """At most one graphic per scene, none in the cold open, never two
+    consecutive scenes, at most 6 per video — restraint keeps them special."""
+    last = -2
+    count = 0
+    for i, sc in enumerate(scenes):
+        g = sc.get("case_graphic") or {}
+        if not g:
+            continue
+        if i == 0 or i - last < 2 or count >= 6:
+            sc["case_graphic"] = {}
+            continue
+        last = i
+        count += 1
+
+
 def _normalize_retention_plan(raw, n_scenes: int) -> dict:
     """Bound the machine-readable story contract (see retention_lint.py)."""
     data = raw if isinstance(raw, dict) else {}
@@ -584,6 +670,21 @@ def _normalize(script: dict, min_scenes: int) -> dict:
                        "strength": (min(max(strength, 0.0), 1.0)
                                     if strength is not None else 0.0)}
         s["question_out"] = str(s.get("question_out", ""))[:140]
+        s["archive_terms"] = [str(t).strip()[:60]
+                              for t in (s.get("archive_terms") or [])
+                              if str(t).strip()][:3]
+        s["case_graphic"] = _normalize_case_graphic(s.get("case_graphic"),
+                                                    s["narration"])
+        if (not s["case_graphic"] and s["visual_mode"] == "evidence"
+                and s["evidence"]):
+            ev = s["evidence"]
+            s["case_graphic"] = _normalize_case_graphic({
+                "type": "document", "title": ev.get("headline", ""),
+                "source": ev.get("source", ""), "date": ev.get("date", ""),
+                "lines": []}, s["narration"])
+            if s["case_graphic"] and ev.get("confidence"):
+                s["case_graphic"]["verdict"] = ev["confidence"]
+    _space_case_graphics(script["scenes"])
     script["scenes"][0]["delivery"] = "hook"
     if not script["scenes"][0]["narrative_role"]:
         script["scenes"][0]["narrative_role"] = "hook"
@@ -623,7 +724,7 @@ def _critique(script: dict, cfg: dict, api_key: str, kind: str,
         return script
     fmt = ("a 40-55 second vertical Short (hook <= 12 words; full PAYOFF, "
            "a meaningful close, and no dangling final fragment)" if kind == "short"
-           else "a 6-minute documentary (30s hook, mid-video re-hook, payoff ending)")
+           else "an 8-12 minute real-case investigation documentary (cold open, re-hooks, honest unexplained ending)")
     prompt = f"""You are a ruthless retention editor for a Hindi faceless
 YouTube channel. Below is a draft script for {fmt}.
 
@@ -657,7 +758,8 @@ DRAFT:
         # a stat/map/evidence scene into an invalid media instruction.
         for before, after in zip(script["scenes"], revised["scenes"]):
             for field in ("stat", "map", "milestone", "evidence",
-                          "must_show", "visual_role", "narrative_role"):
+                          "must_show", "visual_role", "narrative_role",
+                          "case_graphic", "archive_terms"):
                 after[field] = before.get(field, after.get(field, {}))
             if not str(after.get("question_out", "")).strip():
                 after["question_out"] = before.get("question_out", "")
@@ -688,7 +790,7 @@ def load_learnings(repo_root: str) -> str:
         pass
     try:
         with open(os.path.join(repo_root, "FAILURES.md"), encoding="utf-8") as f:
-            failures = f.read().strip()[:3000]
+            failures = f.read().split("\n## Archived", 1)[0].strip()[:3000]
         if failures:
             text += ("\n\nPAST PRODUCTION FAILURES — HARD RULES, never repeat "
                      "any of these:\n" + failures)
@@ -1037,12 +1139,14 @@ Rules:
   create a visual lasting less than about 4 seconds at a calm narration pace.
 - Each query must depict the nouns in its cue, not the scene's general mood.
 - Named landmarks, animals, machines, planets and anatomy require the exact subject.
-- Prefer real documentary footage: aerials, macro, natural habitat, physical processes.
+- Prefer what a real-case documentary shows: the real location and its weather,
+  period vehicles/vessels/objects, paper records, old photographs, roads, rooms
+  and landscapes at the right time of day — never people's faces or bodies.
 - Never use metaphorical offices, typing, food, drinks, products or captive wildlife.
 - Vary scale and camera language across consecutive beats.
 - Do not request generated art, text, logos or copyrighted characters.
-Every beat must resolve to a full-frame image or video. Do not request cards,
-panels, diagrams, text layouts, timelines, charts, HUDs or other templates.
+Every beat must resolve to a full-frame image or video (the renderer adds the
+case-file graphics itself — do not request text layouts in queries).
 
 SCENES:
 {json.dumps(payload, ensure_ascii=False)}"""
@@ -1116,7 +1220,8 @@ def _retention_pass(script: dict, cfg: dict, api_key: str, topic: str) -> dict:
             # keep visual payloads unless the repair legitimately changed them
             # (engine_flat repairs MUST rewrite milestones, so no blanket copy)
             for before, after in zip(script["scenes"], fixed["scenes"]):
-                for field in ("stat", "map", "evidence"):
+                for field in ("stat", "map", "evidence", "case_graphic",
+                              "archive_terms"):
                     if not after.get(field) and before.get(field):
                         after[field] = before[field]
             for field in ("premise", "changing_variable", "hero_prompt",
@@ -1191,7 +1296,7 @@ NARRATIVE SHAPE for THIS episode: **{name}** — {s['note']}.
 
 
 def generate_script(cfg: dict, topic: str, api_key: str, learnings: str = "",
-                    done: list | None = None) -> dict:
+                    done: list | None = None, research_block: str = "") -> dict:
     v = cfg["video"]
     done = done if done is not None else []
     skel_name, skel_block = _skeleton_block(len(done))
@@ -1222,20 +1327,20 @@ HARD RANGE: {min_words}-{max_words} spoken words across all scenes. Under
 returning and expand thin scenes with concrete material (never filler).
 TONE: {cfg['channel']['tone']}
 AUDIENCE: {cfg['channel']['audience']}
-{learn_block}{_variety_rules(done, len(done), topic)}{skel_block}{_case_rules()}{_lang_rules(cfg)}{_style_rules()}
+{research_block}{learn_block}{_variety_rules(done, len(done), topic)}{skel_block}{_case_rules()}{_lang_rules(cfg)}{_style_rules()}
 Write a scene-segmented script and return ONLY valid JSON with this exact shape:
 {{
   "title": "click-worthy but honest YouTube title, <= 70 chars",
   "title_options": ["5 alternative Hindi titles, strongest first: one conservative, one high-curiosity, one number-driven among them"],
-  "thumb_text": "2-4 bold ENGLISH/Hinglish punch words for the thumbnail (Latin script), ONE number mandatory (e.g. '12262 METERS DOWN')",
-  "thumb_headline": "4-7 word DRAMATIC Hindi headline (Devanagari) — the emotional hook of the thumbnail, high intensity but 100% provable by the video (e.g. 'मारियाना ट्रेंच का खूनी सच!'); never a fabricated claim",
-  "thumb_question": "3-5 word Hindi curiosity question for a small thumbnail annotation (e.g. 'शरीर का क्या होगा?'); empty string if none fits",
+  "thumb_text": "2-4 bold ENGLISH/Hinglish punch words for the thumbnail (Latin script), ONE number mandatory (e.g. '9 HIKERS. 0 ANSWERS')",
+  "thumb_headline": "4-7 word DRAMATIC Hindi headline (Devanagari) — the emotional hook of the thumbnail, high intensity but 100% provable by the video (e.g. 'जहाज़ मिला, 10 लोग नहीं'); never a fabricated claim",
+  "thumb_question": "3-5 word Hindi curiosity question for a small thumbnail annotation (e.g. 'वे गए कहाँ?'); empty string if none fits",
   "thumb_prompt": "ENGLISH text-to-image prompt for the thumbnail. NON-NEGOTIABLE: ONE dramatic subject FILLING 50-70% of the frame, strong rim light separating it clearly from the background, at least one vivid color accent; mid-dark background WITH visible depth — NEVER a mostly-black or murky image (it must read instantly at 160px feed size); keep the bottom third relatively empty for the title text",
   "thumb_options": [{{"text": "2-4 Latin punch words", "concept": "one-line alternative visual idea"}}, {{"text": "...", "concept": "..."}}, {{"text": "...", "concept": "..."}}],
   "premise": "ONE Hindi sentence: the impossible rule / continuous journey of this episode",
   "changing_variable": {{"label": "SHORT ENGLISH metric the viewer watches change (DEPTH, SPEED, TIME, TEMP, SIZE)", "unit": "km"}},
   "hero_prompt": "ENGLISH text-to-image prompt for the episode's recurring HERO subject — one person/object/place the video returns to as conditions change: subject + setting + light + camera angle",
-  "forbidden_visuals": ["3-6 short ENGLISH phrases describing footage that would BREAK the premise and must never appear (e.g. for an unprotected-human deep-sea premise: 'scuba diver', 'diving suit', 'oxygen tank', 'snorkeler')"],
+  "forbidden_visuals": ["3-6 short ENGLISH phrases describing footage that would BREAK the premise and must never appear (e.g. for a 1950s ship mystery: 'modern cruise ship', 'police tape', 'dead body', 'actor reenactment')"],
   "retention_plan": {{
     "core_question": "the ONE Hindi question the whole video exists to answer — the title's promise, sharpened",
     "viewer_assumption": "what the target viewer already believes about this topic (Hindi)",
@@ -1263,7 +1368,9 @@ Write a scene-segmented script and return ONLY valid JSON with this exact shape:
       "ai_prompt": "detailed text-to-image prompt (only when visual_mode is ai_image, else empty string)",
       "stat": {{"value": 0, "suffix": "", "label": ""}},
       "map": {{"lat": 0.0, "lon": 0.0, "label": ""}},
-      "evidence": {{"kicker": "स्रोत", "headline": "short Hindi claim being proven", "source": "the REAL named source (mission/agency/journal + name)", "date": "year or date", "confidence": "पुष्टि | अनुमान | विवादित"}}
+      "evidence": {{"kicker": "स्रोत", "headline": "short Hindi claim being proven", "source": "the REAL named source (report/agency/newspaper + name)", "date": "year or date", "confidence": "पुष्टि | अनुमान | विवादित"}},
+      "archive_terms": ["1-3 ENGLISH archival queries naming this case's real ship/person/place/year"],
+      "case_graphic": {{"type": "none | document | timeline | clue | quote | theory", "cue": "2-5 exact Hindi words from this narration", "title": "short Hindi", "lines": ["1-2 short Hindi lines"], "source": "real record/person", "date": "year", "number": 0, "verdict": "", "events": [{{"date": "1872", "label": "short Hindi"}}]}}
     }}
   ]
 }}
@@ -1293,14 +1400,30 @@ Visual mode rules (every scene remains full-frame media):
   and tag confidence HONESTLY: "पुष्टि" only for well-established findings,
   "अनुमान" for estimates/models, "विवादित" for contested claims. The frame
   brackets real footage — search_terms must request authentic/archival
-  material (NASA, expedition, observatory), NEVER generated art. Pair with
-  narrative_role "evidence". An honest "अनुमान" tag builds more trust than a
-  fake certainty. Search terms must request authentic/archival material
-  (NASA, expedition, observatory), never generated art. Pair with narrative
-  role "evidence". The source information guides footage selection and fact
-  checking; it is not rendered as a panel or frame.
-- NEVER request visual templates: no cards, panels, title treatments, glass,
-  HUDs, timelines, comparison layouts, charts, diagrams or framed evidence.
+  material (archive photo, newspaper, official report), NEVER generated art.
+  Pair with narrative_role "evidence". An honest "अनुमान" tag builds more
+  trust than a fake certainty. It renders as a case-file document.
+- ARCHIVE TERMS: every scene gets archive_terms — 1-3 ENGLISH queries for
+  REAL archival photos, newspaper pages, documents or newsreel film of THIS
+  case (exact ship/aircraft/person/place names, "<name> <year>"). These are
+  searched in Wikimedia Commons, the Library of Congress and the Internet
+  Archive BEFORE stock footage. search_terms stay as the stock fallback.
+- CASE GRAPHICS (the channel's signature, 3-6 per video, never in two
+  consecutive scenes, never in scene 1): set case_graphic on the scenes where
+  the investigation needs to be SEEN —
+  * "document": a record being read — title = what the record is, lines =
+    1-2 short lines it states, source + date = the real record.
+  * "timeline": 2-5 dated events (events[].date + short Hindi label) when the
+    narration walks through a sequence.
+  * "clue": number = the clue counter, title = the clue in 2-5 Hindi words.
+  * "quote": lines[0] = a SHORT documented statement (paraphrase honestly if
+    not verbatim), source = who said it / where it is recorded.
+  * "theory": title = the theory, verdict = "टूटी" | "कमज़ोर" | "मज़बूत",
+    lines[0] = the one fact that decides it.
+  Every word on a graphic must be stated in that scene's narration — a
+  graphic SHOWS what the narrator says, it never adds new claims. cue = 2-5
+  exact Hindi words from the narration where the graphic should appear.
+  Scenes without a graphic use "case_graphic": {{"type": "none"}}.
 - Every scene still needs search_terms as fallback. Concrete visual nouns only,
   and every term must belong to the topic's own visual world — never
   metaphorical/studio/commercial imagery (no drinks, food, offices, product
@@ -1349,29 +1472,14 @@ Script rules:
   * No more than two consecutive scenes share a narrative_role.
   * After the main reveal: one implication scene (what this means for the
     viewer/world), then a decisive conclusion that closes every open loop.
-- ENGINE NEVER GOES FLAT: milestone values must keep moving until at least
-  ~75-80% of the script. If the changing_variable naturally reaches its
-  destination earlier, hand the story to a SECOND engine (an investigation,
-  a failure chain, a countdown) and let the milestones track that instead —
-  never repeat the same milestone value for 3 scenes in a row.
-- SCENARIO LOCK (scientific integrity): if the premise is a hypothetical with
-  multiple interpretations, CHOOSE ONE in the cold open and derive every
-  consequence from that single scenario — never mix consequences from
-  different interpretations of the same "what if".
-- SIMULATION ENGINE (most important rule): the video is a guided simulation.
-  "premise" states one impossible/curious rule; "changing_variable" is the ONE
-  number the viewer watches move. EVERY scene gets a milestone.value along
-  that variable, and the values must escalate monotonically (deeper, faster,
-  hotter, bigger) from scene 1 to the climax. The narration of each scene must
-  actually SAY its milestone value. A viewer should be able to answer "where
-  are we now?" at any second. If a scene has no meaningful position on the
-  variable, it does not belong in the video.
-- NARRATIVE SPINE: the whole video follows ONE concrete thread — a journey, a
-  single tightening question, or one entity moving through the story (one
-  drop of rain travelling underground; one signal crossing space). The
-  "hero_prompt" subject is that entity: the video returns to it as conditions
-  change. Introduce the spine inside the cold open and pay it off in the
-  final scene — the ending should resolve the exact image the video opened on.
+- CLUE COUNTER (the milestone engine): changing_variable tracks the
+  investigation (CLUES, TIME missing or DAYS of search). Every scene gets a
+  milestone.value along it and the values keep moving until at least ~75-80%
+  of the script; the narration says where we are ("सुराग नंबर 3", "छठा दिन").
+- ONE THREAD: the episode follows one concrete question from the cold open to
+  the last line. hero_prompt names the case's recurring physical anchor (the
+  ship, the tent, the house, the road) — never a person's face. The ending
+  returns to the image the video opened on.
 - SCALE ANCHORING: every large number gets exactly ONE familiar comparison the
   audience can feel — for this Hindi channel prefer Indian anchors (Delhi to
   Jaipur distance, Burj Khalifa/Himalaya heights, a Rajdhani train's speed,
@@ -1425,7 +1533,8 @@ DRAFT:
                     expanded = _normalize(_parse_json(_llm(exp, cfg, api_key)), 4)
                     for before, after in zip(script["scenes"], expanded["scenes"]):
                         for field in ("stat", "map", "milestone", "evidence",
-                                      "narrative_role"):
+                                      "narrative_role", "case_graphic",
+                                      "archive_terms"):
                             after[field] = before.get(field, {})
                     for field in ("premise", "changing_variable", "hero_prompt",
                                   "forbidden_visuals", "title_options",
@@ -1465,7 +1574,8 @@ DRAFT:
                     trimmed = _normalize(_parse_json(_llm(trim, cfg, api_key)), 4)
                     for before, after in zip(script["scenes"], trimmed["scenes"]):
                         for field in ("stat", "map", "milestone", "evidence",
-                                      "narrative_role"):
+                                      "narrative_role", "case_graphic",
+                                      "archive_terms"):
                             after[field] = before.get(field, {})
                     for field in ("premise", "changing_variable", "hero_prompt",
                                   "forbidden_visuals", "title_options",

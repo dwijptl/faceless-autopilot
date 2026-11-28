@@ -30,6 +30,7 @@ import requests
 from PIL import Image
 
 import ai_images
+import archival
 import families as families_mod
 import vision_qc
 
@@ -159,11 +160,14 @@ def _orientation(cfg) -> str:
 
 # ── zero-cost local guards: darkness + episode-level duplicate detection ──
 _EPISODE_HASHES: set = set()
+# per-video archival search budget (vision checks spent on archival candidates)
+_ARCHIVAL_STATE = {"checks": 0, "hits": 0}
 
 
 def reset_episode_state() -> None:
     """Called once per video so luma/duplicate guards start fresh."""
     _EPISODE_HASHES.clear()
+    _ARCHIVAL_STATE.update(checks=0, hits=0)
 
 
 def _probe_frame(path: str, kind: str):
@@ -202,12 +206,32 @@ def _dhash(img, size: int = 8) -> str:
 
 
 def _visual_ok(path: str, kind: str, label: str,
-               cfg: dict | None = None) -> bool:
-    """Reject unusable resolution, darkness and episode-level duplicates."""
+               cfg: dict | None = None, archival_media: bool = False) -> bool:
+    """Reject unusable resolution, darkness and episode-level duplicates.
+
+    Archival stills are not cropped to cover the frame — the renderer shows
+    them as a framed print over a soft blurred copy (ArchivalPhoto) — so they
+    are judged by a CONTAIN fit instead, and period film may be upscaled
+    further because its grain is the point.
+    """
     img = _probe_frame(path, kind)
     if img is None:
         return True
-    if cfg is not None:
+    if cfg is not None and archival_media:
+        acfg = cfg.get("archival", {})
+        target_w = float(cfg["video"]["width"])
+        target_h = float(cfg["video"]["height"])
+        if kind == "image":
+            fit = min(0.82 * target_w / img.width, 0.82 * target_h / img.height)
+            limit = float(acfg.get("max_still_upscale", 1.9))
+        else:
+            fit = max(target_w / img.width, target_h / img.height)
+            limit = float(acfg.get("max_film_upscale", 2.4))
+        if fit > limit:
+            print(f"[assets] {label}: rejected (archival too small, "
+                  f"{fit:.2f}x upscale)")
+            return False
+    elif cfg is not None:
         target_w = float(cfg["video"]["width"])
         target_h = float(cfg["video"]["height"])
         max_upscale = float(cfg.get("qc", {}).get("max_upscale", 1.25))
@@ -547,7 +571,10 @@ def _commons_asset(scene: dict, outdir: str, used: set, cfg: dict,
                             or _commons_meta(metadata, "UsageTerms"))
             # Do not distribute a file when its reusable license is not
             # machine-readable enough to credit correctly.
-            if not license_name:
+            if not license_name or not archival.license_ok(
+                    license_name + " " + _commons_meta(metadata, "LicenseUrl")):
+                continue
+            if not archival.relevant(term, str(page.get("title") or "")):
                 continue
             ext = {"image/png": "png", "image/webp": "webp"}.get(mime, "jpg")
             path = os.path.join(
@@ -560,14 +587,15 @@ def _commons_asset(scene: dict, outdir: str, used: set, cfg: dict,
                 continue
             key = f"w{page_id}"
             if not _visual_ok(path, "image",
-                              f"scene {scene['n']} Commons {page_id}", cfg):
+                              f"scene {scene['n']} Commons {page_id}", cfg,
+                              archival_media=True):
                 used.add(key)
                 _rm(path)
                 continue
             if not vision_qc.frame_ok(
                     path, "image", _qc_desc(scene), term, gemini_key, cfg,
                     forbidden=scene.get("forbidden_visuals") or [],
-                    source="stock"):
+                    source="archival"):
                 used.add(key)
                 _rm(path)
                 continue
@@ -584,7 +612,7 @@ def _commons_asset(scene: dict, outdir: str, used: set, cfg: dict,
             print(f"[assets] scene {scene['n']}: Wikimedia Commons "
                   f"{page_id} ({term})")
             return {"path": path, "kind": "image", "source": "wikimedia",
-                    "attribution": attribution}
+                    "archival": True, "attribution": attribution}
     return None
 
 
@@ -733,6 +761,140 @@ def _stock_photo(scene, outdir, api_key, used, orientation="landscape",
             print(f"[assets] scene {scene['n']}: stock photo {ph['id']} ({term})")
             return {"path": path, "kind": "image"}
     return None
+
+
+# ── Archival-first lane (case-file channel) ──────────────────────────────
+# Real cases are told with real material: period photographs, newspaper
+# pages, documents and newsreel film. Pexels stays the filler, not the spine.
+
+def archival_first(cfg: dict) -> bool:
+    acfg = cfg.get("archival", {})
+    return bool(acfg.get("enabled", False)) and bool(acfg.get("first", True))
+
+
+def _archive_terms(scene: dict, beat_index: int = 0) -> list[str]:
+    """Archive-specific queries first (named ships, people, places, years),
+    rotated per beat so consecutive beats pull different records."""
+    terms = [str(t).strip() for t in (scene.get("archive_terms") or [])
+             if str(t).strip()]
+    if terms:
+        k = beat_index % len(terms)
+        terms = terms[k:] + terms[:k]
+    for t in scene.get("search_terms") or []:
+        t = str(t).strip()
+        if t and t not in terms:
+            terms.append(t)
+    return terms[:3]
+
+
+def _trim_remote_film(url: str, path: str, start: float, seconds: float,
+                      width: int) -> bool:
+    """Cut a short window straight out of a remote archival film (HTTP range
+    seeks — no full download), silent, scaled to the delivery width."""
+    import subprocess
+    try:
+        subprocess.run(
+            ["ffmpeg", "-v", "error", "-ss", f"{max(start, 0):.2f}", "-i", url,
+             "-t", f"{max(seconds, 2.0):.2f}", "-an",
+             "-vf", f"scale={width}:-2:flags=lanczos,fps=30",
+             "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+             "-pix_fmt", "yuv420p", "-y", path],
+            capture_output=True, timeout=240, check=True)
+        return os.path.exists(path) and os.path.getsize(path) > 20_000
+    except Exception as exc:
+        print(f"[archival] film trim failed: {exc}")
+        _rm(path)
+        return False
+
+
+def _archival_asset(scene: dict, outdir: str, used: set, cfg: dict,
+                    gemini_key: str = "", beat_index: int = 0,
+                    need_seconds: float = 6.0) -> dict | None:
+    """Commons -> Library of Congress -> Internet Archive film/images.
+
+    Every candidate passes a free relevance pre-filter, an archival-aware
+    local check and the archival vision check before it is accepted. The
+    per-video vision budget for this lane is bounded so stock beats keep
+    their own QC budget.
+    """
+    acfg = cfg.get("archival", {})
+    if not acfg.get("enabled", False):
+        return None
+    max_checks = int(acfg.get("max_vision_checks_per_video", 45))
+    if _ARCHIVAL_STATE["checks"] >= max_checks:
+        return None
+    order = list(acfg.get("providers",
+                          ["commons", "loc", "ia_film", "ia_image"]))
+    terms = _archive_terms(scene, beat_index)
+    if not terms:
+        return None
+    label = f"scene {scene['n']} beat {beat_index + 1}"
+    for provider in order:
+        if provider == "commons":
+            hit = _commons_asset({**scene, "search_terms": terms[:2]}, outdir,
+                                 used, cfg, gemini_key)
+            if hit:
+                _ARCHIVAL_STATE["checks"] += 1
+                _ARCHIVAL_STATE["hits"] += 1
+                return hit
+            continue
+        search = archival.PROVIDERS.get(provider)
+        if not search:
+            continue
+        for term in terms[:2]:
+            for cand in search(term):
+                if cand["id"] in used:
+                    continue
+                if _ARCHIVAL_STATE["checks"] >= max_checks:
+                    return None
+                used.add(cand["id"])
+                safe = re.sub(r"\W+", "_", cand["id"])[-40:]
+                if cand["kind"] == "video":
+                    path = os.path.join(
+                        outdir, f"s{scene['n']:02d}_b{beat_index:02d}_{safe}.mp4")
+                    runtime = float(cand.get("seconds") or 0)
+                    seconds = min(max(need_seconds, 3.0) + 0.6, 12.0)
+                    if runtime and runtime < seconds + 4:
+                        continue
+                    # skip title cards / leaders at the head of old reels
+                    spread = int(hashlib.sha1(cand["id"].encode()).hexdigest()[:6], 16) % 97
+                    start = (runtime * (0.15 + 0.6 * (spread / 97))
+                             if runtime else 45.0)
+                    if not _trim_remote_film(cand["url"], path, start, seconds,
+                                             int(cfg["video"]["width"])):
+                        continue
+                else:
+                    ext = "png" if cand["url"].lower().endswith(".png") else "jpg"
+                    path = os.path.join(
+                        outdir, f"s{scene['n']:02d}_b{beat_index:02d}_{safe}.{ext}")
+                    try:
+                        _download(cand["url"], path)
+                        _downscale_image(path)
+                    except Exception:
+                        _rm(path)
+                        continue
+                if not _visual_ok(path, cand["kind"], f"{label} {cand['id']}",
+                                  cfg, archival_media=True):
+                    _rm(path)
+                    continue
+                _ARCHIVAL_STATE["checks"] += 1
+                if not vision_qc.frame_ok(
+                        path, cand["kind"], _qc_desc(scene), term, gemini_key,
+                        cfg, forbidden=scene.get("forbidden_visuals") or [],
+                        source="archival"):
+                    _rm(path)
+                    continue
+                _ARCHIVAL_STATE["hits"] += 1
+                print(f"[assets] {label}: archival {cand['provider']} "
+                      f"{cand['id']} ({term})")
+                return {"path": path, "kind": cand["kind"],
+                        "source": cand["provider"], "archival": True,
+                        "attribution": cand["attribution"]}
+    return None
+
+
+def archival_stats() -> dict:
+    return dict(_ARCHIVAL_STATE)
 
 
 def _director_beat_asset(scene: dict, beat: dict, index: int, outdir: str,
@@ -886,11 +1048,16 @@ def fetch_scene_assets(scene: dict, need_seconds: float, outdir: str, cfg: dict,
                     nasa = _nasa_asset(beat_scene, outdir, used, cfg, gemini_key)
                     if nasa:
                         beat_assets.append(nasa)
-                if not beat_assets and policy == "primary":
-                    commons = _commons_asset(beat_scene, outdir, used, cfg,
-                                             gemini_key)
-                    if commons:
-                        beat_assets.append(commons)
+                if (not beat_assets and policy != "custom"
+                        and (policy == "primary" or archival_first(cfg))):
+                    arch = _archival_asset(beat_scene, outdir, used, cfg,
+                                           gemini_key, index, need)
+                    if not arch and policy == "primary" \
+                            and not cfg.get("archival", {}).get("enabled"):
+                        arch = _commons_asset(beat_scene, outdir, used, cfg,
+                                              gemini_key)
+                    if arch:
+                        beat_assets.append(arch)
                 if not beat_assets and policy != "custom":
                     stock, _ = _stock_videos(
                         beat_scene, need, outdir, cfg, pexels_key, used,
@@ -939,6 +1106,14 @@ def fetch_scene_assets(scene: dict, need_seconds: float, outdir: str, cfg: dict,
         nasa = _nasa_asset(scene, outdir, used, cfg, gemini_key)
         if nasa:
             assets.append(nasa)
+    if archival_first(cfg) and mode != "ai_image":
+        # non-beat path (Shorts): up to two authentic records per scene
+        for k in range(2):
+            arch = _archival_asset(scene, outdir, used, cfg, gemini_key, k,
+                                   min(need_seconds, 6.0))
+            if not arch:
+                break
+            assets.append(arch)
     covered = 6.0 * len(assets)
     max_clips = max(2, int(need_seconds // cfg["video"]["max_shot_seconds"]) + 1)
     stock, c = _stock_videos(scene, need_seconds - covered, outdir, cfg,

@@ -87,7 +87,7 @@ def frame_ok(media_path: str, kind: str, scene_desc: str, search_term: str,
     if _requests_remaining is None:
         begin_run(cfg)
     if _requests_remaining <= 0:
-        if source == "stock":
+        if source in ("stock", "archival"):
             print("[qc] budget exhausted; rejecting unchecked stock "
                   "(truthful fallback will be used instead)")
             return False
@@ -95,7 +95,7 @@ def frame_ok(media_path: str, kind: str, scene_desc: str, search_term: str,
         return True
     images = _frame_jpegs_b64(media_path, kind, int(cfg.get("qc", {}).get("frames", 3)))
     if not images:
-        if source == "stock":
+        if source in ("stock", "archival"):
             print(f"[qc] could not inspect stock; rejecting: "
                   f"{os.path.basename(media_path)}")
             return False
@@ -107,7 +107,29 @@ def frame_ok(media_path: str, kind: str, scene_desc: str, search_term: str,
             f"shows any of: {', '.join(str(f) for f in forbidden[:6])}. "
             "These break this episode's premise even when they otherwise "
             "match the scene.\n")
-    prompt = (
+    if source == "archival":
+        prompt = (
+            "You are the archive researcher of a premium real-case "
+            "investigation documentary. These frames come from a public "
+            "archive (Library of Congress, Wikimedia Commons, Internet "
+            "Archive) for the scene below.\n"
+            f'SCENE NARRATION (Hindi): "{scene_desc[:280]}"\n'
+            f'SEARCH INTENT: "{search_term}"\n'
+            + contract +
+            "ACCEPT genuine period photographs, newspaper pages, documents, "
+            "maps, ship/aircraft/place photos or newsreel film that depict "
+            "THIS case, its people, vessels, places or era closely enough "
+            "that showing it is honest. Black-and-white, film grain, sepia, "
+            "scratches and scanned paper are FINE — that is the archival "
+            "look. REJECT: the wrong event, country, era or vessel; modern "
+            "photos posing as historical; book covers, posters, film stills "
+            "or fan art; anything graphic (bodies, corpses, gore, injuries); "
+            "images that are mostly a blank border or unreadable; museum UI "
+            "or watermarks that dominate the frame.\n"
+            'Answer ONLY JSON: {"match": true} or {"match": false, "reason": "<5 words>"}')
+    else:
+        prompt = None
+    prompt = prompt or (
         "You are the visual editor of a premium factual documentary "
         "channel. These frames were fetched for the scene below.\n"
         f'SCENE NARRATION (Hindi): "{scene_desc[:280]}"\n'
@@ -160,12 +182,12 @@ def frame_ok(media_path: str, kind: str, scene_desc: str, search_term: str,
                 return False
             return True
         except Exception as exc:
-            if source == "stock":
+            if source in ("stock", "archival"):
                 print(f"[qc] stock check failed; rejecting "
                       f"{os.path.basename(media_path)} ({exc})")
                 return False
             return True
-    return source != "stock"
+    return source not in ("stock", "archival")
 
 
 def _models_list(cfg: dict) -> list[str]:
@@ -366,6 +388,11 @@ def audit_render(final_path: str, cfg: dict, api_key: str,
             "This contact sheet holds frames sampled at equal intervals "
             "(left-to-right, top-to-bottom) from a finished Hindi factual "
             "documentary. " + episode + contract +
+            "INTENDED, never flag: period archival photographs shown as "
+            "framed prints, film grain, black-and-white newsreel, scanned "
+            "documents/newspapers, and the channel's own case-file graphics "
+            "(paper document with stamp, timeline, evidence clue tag, quote, "
+            "theory card, small 'ARCHIVE ·' source label). "
             "Audit it as the final publish reviewer. Flag ONLY real problems: "
             "(1) a frame contradicting the premise/forbidden list, "
             "(2) near-black, blurry, pixelated, upscaled or stretched footage, "
