@@ -1,0 +1,232 @@
+{
+  "stamp": "2026-12-04_0625",
+  "title": "खाली हवा-पोत डेली सिटी में उतरा, 2 नौसेना अफसर आसमान में गायब थे",
+  "style": "documentary",
+  "retention_plan": {
+    "core_question": "एल-8 के 2 नौसेना अफसर हवा-पोत से कैसे गायब हुए, जबकि पैराशूट, रेडियो और लाइफ राफ्ट वहीं पड़े थे?",
+    "viewer_assumption": "खाली सैन्य हवा-पोत मिला है, तो दुश्मन का हमला हुआ होगा।",
+    "first_reversal": "एल-8 पर गोली, तोड़फोड़ या दुश्मन के चढ़ने का एक भी पक्का निशान नहीं मिला।",
+    "main_reveal": "रिकॉर्ड से सबसे मजबूत थ्योरी यही बनती है: तेल की परत देखते हुए एक अफसर समुद्र में गिरा और दूसरा उसे बचाने में गया। लेकिन नौसेना की जांच भी इसे साबित नहीं कर सकी।",
+    "main_reveal_scene": 9,
+    "open_loops": [
+      {
+        "question": "तेल की परत वाली आखिरी रेडियो कॉल के बाद गोंडोला में क्या हुआ?",
+        "opens_scene": 1,
+        "partial_scene": 4,
+        "closes_scene": 9
+      },
+      {
+        "question": "अगर एक अफसर गिरा था, तो दूसरा भी बिना पैराशूट बाहर क्यों गया?",
+        "opens_scene": 5,
+        "partial_scene": 8,
+        "closes_scene": 12
+      }
+    ]
+  },
+  "beats": [
+    {
+      "n": 1,
+      "title": "खाली गोंडोला",
+      "start": 0.0,
+      "end": 31.02,
+      "visualMode": "ai_image",
+      "visualRole": "experience",
+      "narrativeRole": "hook",
+      "rewardType": "visual_reveal",
+      "rewardStrength": 0.97,
+      "questionOut": "उस दरवाजे तक पहुंचने से पहले, दोनों अफसरों ने समुद्र पर क्या देखा था?",
+      "delivery": "hook",
+      "assets": [
+        "image:stock",
+        "image:stock"
+      ]
+    },
+    {
+      "n": 2,
+      "title": "सुबह की रूटीन फ्लाइट",
+      "start": 30.77,
+      "end": 62.28,
+      "visualMode": "broll",
+      "visualRole": "explanation",
+      "narrativeRole": "context",
+      "rewardType": "fact",
+      "rewardStrength": 0.84,
+      "questionOut": "वह तेल था, किसी जहाज का निशान था, या पनडुब्बी का?",
+      "delivery": "calm",
+      "assets": [
+        "image:stock",
+        "image:stock"
+      ]
+    },
+    {
+      "n": 3,
+      "title": "आखिरी रेडियो कॉल",
+      "start": 62.03,
+      "end": 91.49,
+      "visualMode": "broll",
+      "visualRole": "measurement",
+      "narrativeRole": "discovery",
+      "rewardType": "evidence",
+      "rewardStrength": 0.9,
+      "questionOut": "अगर नीचे कुछ खतरनाक था, तो एल-8 पर उसके निशान कहां गए?",
+      "delivery": "urgent",
+      "assets": [
+        "image:stock",
+        "image:stock"
+      ]
+    },
+    {
+      "n": 4,
+      "title": "2 घंटे की चुप्पी",
+      "start": 91.24,
+      "end": 128.65,
+      "visualMode": "stat",
+      "visualRole": "measurement",
+      "narrativeRole": "escalation",
+      "rewardType": "scale",
+      "rewardStrength": 0.88,
+      "questionOut": "जब एल-8 तट के ऊपर आया, क्या उसके अंदर कोई बचा था?",
+      "delivery": "urgent",
+      "assets": [
+        "image:stock",
+        "image:stock"
+      ]
+    },
+    {
+      "n": 5,
+      "title": "डेली सिटी में टक्कर",
+      "start": 128.4,
+      "end": 169.29,
+      "visualMode": "ai_image",
+      "visualRole": "experience",
+      "narrativeRole": "reversal",
+      "rewardType": "contradiction",
+      "rewardStrength": 0.97,
+      "questionOut": "कोई पैराशूट नहीं लिया गया—तो दोनों उस छोटे गोंडोला से बाहर कैसे गए?",
+      "delivery": "reveal",
+      "assets": [
+        "image:stock",
+        "image:stock"
+      ]
+    },
+    {
+      "n": 6,
+      "title": "सबसे डरावनी थ्योरी",
+      "start": 169.04,
+      "end": 209.73,
+      "visualMode": "broll",
+      "visualRole": "explanation",
+      "narrativeRole": "partial_answer",
+      "rewardType": "partial_answer",
+      "rewardStrength": 0.9,
+      "questionOut": "2 ट्रेंड नौसेना अफसर बिना पैराशूट के इतनी आसानी से कैसे गिर सकते थे?",
+      "delivery": "calm",
+      "assets": [
+        "image:stock",
+        "image:stock"
+      ]
+    },
+    {
+      "n": 7,
+      "title": "हमले का एक भी निशान नहीं",
+      "start": 209.48,
+      "end": 250.88,
+      "visualMode": "broll",
+      "visualRole": "explanation",
+      "narrativeRole": "evidence",
+      "rewardType": "contradiction",
+      "rewardStrength": 0.92,
+      "questionOut": "अगर बाहर से कोई नहीं आया, तो दोनों को दरवाजे तक किसने खींचा?",
+      "delivery": "calm",
+      "assets": [
+        "image:stock",
+        "image:stock"
+      ]
+    },
+    {
+      "n": 8,
+      "title": "हल्का हुआ हवा-पोत",
+      "start": 250.63,
+      "end": 288.79,
+      "visualMode": "map",
+      "visualRole": "measurement",
+      "narrativeRole": "mini_reveal",
+      "rewardType": "comparison",
+      "rewardStrength": 0.91,
+      "questionOut": "क्या नेवी ने इसी को सबसे मजबूत जवाब माना था?",
+      "delivery": "calm",
+      "assets": [
+        "image:stock",
+        "image:stock"
+      ]
+    },
+    {
+      "n": 9,
+      "title": "रिकॉर्ड का सबसे मजबूत जवाब",
+      "start": 288.54,
+      "end": 332.29,
+      "visualMode": "evidence",
+      "visualRole": "explanation",
+      "narrativeRole": "main_reveal",
+      "rewardType": "partial_answer",
+      "rewardStrength": 0.99,
+      "questionOut": "जब जवाब इतना फिट बैठता है, तो नेवी ने केस बंद क्यों नहीं किया?",
+      "delivery": "reveal",
+      "assets": [
+        "image:stock",
+        "image:stock"
+      ]
+    },
+    {
+      "n": 10,
+      "title": "समुद्र ने कुछ वापस नहीं दिया",
+      "start": 332.04,
+      "end": 367.52,
+      "visualMode": "broll",
+      "visualRole": "experience",
+      "narrativeRole": "implication",
+      "rewardType": "consequence",
+      "rewardStrength": 0.9,
+      "questionOut": "फिर वह कौन-सा सवाल है जो इस पूरी थ्योरी को अधूरा छोड़ देता है?",
+      "delivery": "calm",
+      "assets": [
+        "image:stock",
+        "image:stock"
+      ]
+    },
+    {
+      "n": 11,
+      "title": "दूसरा आदमी क्यों गया?",
+      "start": 367.27,
+      "end": 406.7,
+      "visualMode": "broll",
+      "visualRole": "explanation",
+      "narrativeRole": "comparison",
+      "rewardType": "contradiction",
+      "rewardStrength": 0.9,
+      "questionOut": "तो एल-8 के बारे में हम ईमानदारी से क्या कह सकते हैं?",
+      "delivery": "calm",
+      "assets": [
+        "image:stock",
+        "image:stock"
+      ]
+    },
+    {
+      "n": 12,
+      "title": "खाली गोंडोला का जवाब",
+      "start": 406.45,
+      "end": 445.7,
+      "visualMode": "ai_image",
+      "visualRole": "experience",
+      "narrativeRole": "conclusion",
+      "rewardType": "consequence",
+      "rewardStrength": 0.97,
+      "questionOut": "",
+      "delivery": "calm",
+      "assets": [
+        "image:stock",
+        "image:stock"
+      ]
+    }
+  ]
+}
