@@ -1,0 +1,214 @@
+{
+  "stamp": "2026-12-10_2028",
+  "title": "1518 में लोग नाचते-नाचते क्यों नहीं रुक पाए?",
+  "style": "documentary",
+  "retention_plan": {
+    "core_question": "1518 में स्ट्रासबुर्ग के लोग नाचना क्यों नहीं रोक पाए—और शहर का इलाज उल्टा क्यों पड़ा?",
+    "viewer_assumption": "पहली नजर में यह कहानी या तो जहरीली रोटी की लगती है, या फिर इतिहास ने बढ़ा-चढ़ाकर लिख दी होगी।",
+    "first_reversal": "शहर के अधिकारियों ने इसे अफवाह नहीं समझा। उन्होंने नाचने वालों के लिए मंच, संगीतकार और खुली जगह का इंतजाम कराया।",
+    "main_reveal": "सबसे मजबूत थ्योरी कहती है कि भुखमरी, बीमारी, धार्मिक डर और भीड़ के असर ने एक सामूहिक मनोवैज्ञानिक बीमारी को जन्म दिया। नाच अभिनय नहीं था; लोगों के लक्षण सच हो सकते थे।",
+    "main_reveal_scene": 9,
+    "open_loops": [
+      {
+        "question": "क्या राई में लगी फफूंद ने लोगों को बीमार किया था?",
+        "opens_scene": 2,
+        "partial_scene": 5,
+        "closes_scene": 7
+      },
+      {
+        "question": "शहर ने नाच रोकने के लिए संगीत और मंच क्यों दिया?",
+        "opens_scene": 3,
+        "partial_scene": 4,
+        "closes_scene": 10
+      }
+    ]
+  },
+  "beats": [
+    {
+      "n": 1,
+      "title": "वह सड़क पर अकेली नाच रही थी",
+      "start": 0.0,
+      "end": 23.05,
+      "visualMode": "ai_image",
+      "visualRole": "experience",
+      "narrativeRole": "hook",
+      "rewardType": "fact",
+      "rewardStrength": 0.95,
+      "questionOut": "लेकिन क्या यह सच में हुआ था, या सदियों पुरानी डरावनी कहानी भर है?",
+      "delivery": "hook",
+      "assets": [
+        "video:stock"
+      ]
+    },
+    {
+      "n": 2,
+      "title": "नाम मिला, जवाब नहीं",
+      "start": 22.8,
+      "end": 65.92,
+      "visualMode": "evidence",
+      "visualRole": "measurement",
+      "narrativeRole": "evidence",
+      "rewardType": "evidence",
+      "rewardStrength": 0.9,
+      "questionOut": "एक अकेली औरत से शुरू हुआ मामला दर्जनों लोगों तक पहुंचा कैसे?",
+      "delivery": "calm",
+      "assets": [
+        "video:stock",
+        "image:stock"
+      ]
+    },
+    {
+      "n": 3,
+      "title": "शहर ने संगीत बजवाया",
+      "start": 65.67,
+      "end": 108.42,
+      "visualMode": "broll",
+      "visualRole": "explanation",
+      "narrativeRole": "context",
+      "rewardType": "contradiction",
+      "rewardStrength": 0.95,
+      "questionOut": "क्या इस इलाज ने लोगों को शांत किया, या चौक को और बड़ा तमाशा बना दिया?",
+      "delivery": "calm",
+      "assets": [
+        "image:stock",
+        "image:stock"
+      ]
+    },
+    {
+      "n": 4,
+      "title": "इलाज ने भीड़ बढ़ा दी",
+      "start": 108.17,
+      "end": 153.71,
+      "visualMode": "ai_image",
+      "visualRole": "experience",
+      "narrativeRole": "reversal",
+      "rewardType": "contradiction",
+      "rewardStrength": 0.94,
+      "questionOut": "शहर किस चीज से ज्यादा डर रहा था—बीमारी से, या संत के श्राप से?",
+      "delivery": "calm",
+      "assets": [
+        "image:stock",
+        "image:stock"
+      ]
+    },
+    {
+      "n": 5,
+      "title": "क्या रोटी जहरीली थी?",
+      "start": 153.46,
+      "end": 189.11,
+      "visualMode": "broll",
+      "visualRole": "explanation",
+      "narrativeRole": "explanation",
+      "rewardType": "partial_answer",
+      "rewardStrength": 0.84,
+      "questionOut": "तो फिर उस पूरे शहर के दिमाग में एक ही डर किसने भर दिया था?",
+      "delivery": "calm",
+      "assets": [
+        "video:stock",
+        "image:stock"
+      ]
+    },
+    {
+      "n": 6,
+      "title": "शहर पहले ही टूट चुका था",
+      "start": 188.86,
+      "end": 235.29,
+      "visualMode": "broll",
+      "visualRole": "experience",
+      "narrativeRole": "escalation",
+      "rewardType": "consequence",
+      "rewardStrength": 0.87,
+      "questionOut": "लेकिन डर किसी के पैरों को सचमुच चलने पर कैसे मजबूर कर सकता है?",
+      "delivery": "calm",
+      "assets": [
+        "image:stock",
+        "image:stock"
+      ]
+    },
+    {
+      "n": 7,
+      "title": "नाच संत की सज़ा माना जाता था",
+      "start": 235.04,
+      "end": 271.42,
+      "visualMode": "map",
+      "visualRole": "measurement",
+      "narrativeRole": "comparison",
+      "rewardType": "fact",
+      "rewardStrength": 0.88,
+      "questionOut": "क्या दूसरे लोगों को नाचते देखना ही अगला ट्रिगर बन गया था?",
+      "delivery": "calm",
+      "assets": [
+        "image:stock",
+        "image:stock"
+      ]
+    },
+    {
+      "n": 8,
+      "title": "लक्षण झूठ नहीं होते",
+      "start": 271.17,
+      "end": 318.6,
+      "visualMode": "stat",
+      "visualRole": "measurement",
+      "narrativeRole": "mini_reveal",
+      "rewardType": "comparison",
+      "rewardStrength": 0.9,
+      "questionOut": "क्या यही थ्योरी भूख, श्राप और संगीत—तीनों को एक साथ जोड़ देती है?",
+      "delivery": "calm",
+      "assets": [
+        "image:stock",
+        "video:stock"
+      ]
+    },
+    {
+      "n": 9,
+      "title": "सबसे मजबूत थ्योरी",
+      "start": 318.35,
+      "end": 361.18,
+      "visualMode": "evidence",
+      "visualRole": "explanation",
+      "narrativeRole": "main_reveal",
+      "rewardType": "partial_answer",
+      "rewardStrength": 0.97,
+      "questionOut": "तो क्या फ़ाइल बंद? नहीं—एक बहुत बड़ा खाली हिस्सा अभी बाकी है।",
+      "delivery": "reveal",
+      "assets": [
+        "image:stock",
+        "image:stock"
+      ]
+    },
+    {
+      "n": 10,
+      "title": "रिकॉर्ड की सबसे बड़ी चुप्पी",
+      "start": 360.93,
+      "end": 410.34,
+      "visualMode": "broll",
+      "visualRole": "measurement",
+      "narrativeRole": "implication",
+      "rewardType": "contradiction",
+      "rewardStrength": 0.93,
+      "questionOut": "तो इस केस पर सबसे ईमानदार फैसला क्या निकलता है?",
+      "delivery": "calm",
+      "assets": [
+        "video:stock",
+        "image:stock"
+      ]
+    },
+    {
+      "n": 11,
+      "title": "फ़ाइल बंद नहीं हुई",
+      "start": 410.09,
+      "end": 451.58,
+      "visualMode": "ai_image",
+      "visualRole": "experience",
+      "narrativeRole": "conclusion",
+      "rewardType": "consequence",
+      "rewardStrength": 0.96,
+      "questionOut": "",
+      "delivery": "calm",
+      "assets": [
+        "image:stock",
+        "image:stock"
+      ]
+    }
+  ]
+}
