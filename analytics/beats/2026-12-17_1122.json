@@ -1,0 +1,194 @@
+{
+  "stamp": "2026-12-17_1122",
+  "title": "6 मिनट की कॉल के बाद पायलट और विमान दोनों गायब",
+  "style": "documentary",
+  "retention_plan": {
+    "core_question": "फ्रेडरिक वैलेंटिच ने उस शाम क्या देखा था, और उसका Cessna 182 बास स्ट्रेट में कैसे गायब हुआ?",
+    "viewer_assumption": "रेडियो पर UFO बताने वाला पायलट शायद किसी अज्ञात उड़ती चीज़ के सामने था।",
+    "first_reversal": "मेलबर्न फ्लाइट सर्विस ने उसकी लोकेशन के पास किसी दूसरे रजिस्टर्ड विमान की पुष्टि नहीं की।",
+    "main_reveal": "केस की सबसे मज़बूत जांच थ्योरी शुरू से ही स्पेशल डिसओरिएंटेशन की तरफ़ इशारा करती है: अंधेरे समुद्र पर वैलेंटिच ने चमकीली लाइट्स और अपने विमान की स्थिति गलत पढ़ी, फिर नीचे जाती स्पाइरल में फंस गया। बाद",
+    "main_reveal_scene": 4,
+    "open_loops": [
+      {
+        "question": "रेडियो पर बताई गई 4 हरी लाइट्स आखिर क्या थीं?",
+        "opens_scene": 1,
+        "partial_scene": 6,
+        "closes_scene": 10
+      }
+    ]
+  },
+  "beats": [
+    {
+      "n": 1,
+      "title": "आख़िरी 6 मिनट",
+      "start": 0.0,
+      "end": 47.81,
+      "visualMode": "ai_image",
+      "visualRole": "experience",
+      "narrativeRole": "hook",
+      "rewardType": "contradiction",
+      "rewardStrength": 0.95,
+      "questionOut": "सबसे पहले उसने कंट्रोल टावर से क्या पूछा था—और जवाब क्या मिला?",
+      "delivery": "hook",
+      "assets": [
+        "image:stock",
+        "video:stock"
+      ]
+    },
+    {
+      "n": 2,
+      "title": "टावर ने कहा: आसपास कोई विमान नहीं",
+      "start": 47.56,
+      "end": 92.11,
+      "visualMode": "evidence",
+      "visualRole": "explanation",
+      "narrativeRole": "evidence",
+      "rewardType": "evidence",
+      "rewardStrength": 0.9,
+      "questionOut": "क्या फ्रेडरिक ऐसा पायलट था जो इस तरह की उड़ान संभाल सकता था?",
+      "delivery": "calm",
+      "assets": [
+        "image:stock",
+        "image:stock"
+      ]
+    },
+    {
+      "n": 3,
+      "title": "सिर्फ़ 20 साल का पायलट",
+      "start": 91.86,
+      "end": 139.02,
+      "visualMode": "broll",
+      "visualRole": "experience",
+      "narrativeRole": "context",
+      "rewardType": "fact",
+      "rewardStrength": 0.86,
+      "questionOut": "उसके नीचे फैला बास स्ट्रेट आखिर कितना धोखा देने वाला था?",
+      "delivery": "calm",
+      "assets": [
+        "video:stock",
+        "image:stock"
+      ]
+    },
+    {
+      "n": 4,
+      "title": "3 सुराग: अंधेरा खुद दुश्मन था",
+      "start": 138.77,
+      "end": 203.18,
+      "visualMode": "map",
+      "visualRole": "measurement",
+      "narrativeRole": "main_reveal",
+      "rewardType": "partial_answer",
+      "rewardStrength": 0.98,
+      "questionOut": "फिर रेडियो पर उसने 4 हरी लाइट्स क्यों बताईं?",
+      "delivery": "reveal",
+      "assets": [
+        "image:stock",
+        "image:stock",
+        "image:stock"
+      ]
+    },
+    {
+      "n": 5,
+      "title": "4 हरी लाइट्स",
+      "start": 202.93,
+      "end": 246.35,
+      "visualMode": "ai_image",
+      "visualRole": "experience",
+      "narrativeRole": "escalation",
+      "rewardType": "visual_reveal",
+      "rewardStrength": 0.92,
+      "questionOut": "क्या उस शाम के आसमान में ऐसी चमकीली लाइट्स सच में मौजूद थीं?",
+      "delivery": "urgent",
+      "assets": [
+        "image:stock",
+        "image:stock"
+      ]
+    },
+    {
+      "n": 6,
+      "title": "आसमान में एक दूसरा जवाब",
+      "start": 246.1,
+      "end": 292.27,
+      "visualMode": "broll",
+      "visualRole": "explanation",
+      "narrativeRole": "partial_answer",
+      "rewardType": "partial_answer",
+      "rewardStrength": 0.88,
+      "questionOut": "क्या आख़िरी रेडियो आवाज़ स्पाइरल में फंसे विमान से आ सकती थी?",
+      "delivery": "calm",
+      "assets": [
+        "image:stock",
+        "image:stock"
+      ]
+    },
+    {
+      "n": 7,
+      "title": "6 सुराग: आख़िरी 17 सेकंड",
+      "start": 292.02,
+      "end": 335.68,
+      "visualMode": "stat",
+      "visualRole": "measurement",
+      "narrativeRole": "evidence",
+      "rewardType": "evidence",
+      "rewardStrength": 0.9,
+      "questionOut": "अगर वह समुद्र में गिरा था, तो सर्च टीम को उसका एक भी पक्का हिस्सा क्यों नहीं मिला?",
+      "delivery": "calm",
+      "assets": [
+        "image:stock",
+        "image:stock"
+      ]
+    },
+    {
+      "n": 8,
+      "title": "7 सुराग: समुद्र ने कुछ वापस नहीं दिया",
+      "start": 335.43,
+      "end": 378.54,
+      "visualMode": "broll",
+      "visualRole": "experience",
+      "narrativeRole": "implication",
+      "rewardType": "consequence",
+      "rewardStrength": 0.9,
+      "questionOut": "क्या उसने यह गायब होना जानबूझकर प्लान किया था?",
+      "delivery": "calm",
+      "assets": [
+        "image:stock",
+        "image:stock"
+      ]
+    },
+    {
+      "n": 9,
+      "title": "8 सुराग: क्या उसने खुद को गायब किया?",
+      "start": 378.29,
+      "end": 425.28,
+      "visualMode": "broll",
+      "visualRole": "explanation",
+      "narrativeRole": "reversal",
+      "rewardType": "contradiction",
+      "rewardStrength": 0.85,
+      "questionOut": "तो इतने सुरागों के बाद सबसे ईमानदार फैसला क्या है?",
+      "delivery": "calm",
+      "assets": [
+        "image:stock",
+        "image:stock"
+      ]
+    },
+    {
+      "n": 10,
+      "title": "9 सुराग: जवाब नहीं, आख़िरी आवाज़ बची",
+      "start": 425.03,
+      "end": 484.73,
+      "visualMode": "broll",
+      "visualRole": "experience",
+      "narrativeRole": "conclusion",
+      "rewardType": "consequence",
+      "rewardStrength": 0.96,
+      "questionOut": "",
+      "delivery": "reveal",
+      "assets": [
+        "image:stock",
+        "image:stock",
+        "image:stock"
+      ]
+    }
+  ]
+}
