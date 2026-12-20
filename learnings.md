@@ -4,7 +4,7 @@
 ## What's working
 
 *   **Shorts feed as primary discovery engine:** Shorts feed generated 284 views (43.56% of total 652 views) and 3.98 hours of watch time (~37.6% of total 10.59 hours) with a strong Average View Duration (AVD) of 2:20. Short-form investigative briefs remain the channel's most efficient top-of-funnel discovery driver.
-*   **High Browse Features CTR:** Home feed impressions (Browse Features) converted at 26.03% CTR (26 views from 73 impressions) with an AVD of 1:23. High-contrast, intrigue-led packaging successfully hooks passive scrollers when served directly on YouTube Home.
+*   **High Browse Features CTR:** Home feed impressions (Browse Features) converted at a high 26.03% CTR (26 views from 73 impressions) with an AVD of 1:23. High-contrast, intrigue-led packaging successfully hooks passive scrollers when served directly on YouTube Home.
 *   **Strong External community distribution:** External traffic delivered 138 views (21.17% of total) and 4.13 hours of watch time (~39.0% of total 10.59 hours) with a solid AVD of 1:56. Off-platform distribution to niche real-mystery and investigation groups yields highly qualified, long-watch audiences.
 *   **High End Screen binge intent (low volume):** End screen recommendations achieved an AVD of 4:08 across 2 views (0.14 hours). Viewers who watch an episode to completion exhibit strong intent to binge adjacent case files, though sample size remains small.
 
