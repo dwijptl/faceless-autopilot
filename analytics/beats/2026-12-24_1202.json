@@ -1,0 +1,232 @@
+{
+  "stamp": "2026-12-24_1202",
+  "title": "एक रोटी के बाद 250 लोग बीमार—फ्रांस के कस्बे में क्या मिला था?",
+  "style": "documentary",
+  "retention_plan": {
+    "core_question": "अगस्त 1951 में पों-सैं-एस्प्री के करीब 250 लोग एक जैसी रोटी खाने के बाद बीमार क्यों पड़े?",
+    "viewer_assumption": "पहला अंदाज़ा यही होगा कि बेकरी गंदी थी या खाना खराब हो गया था।",
+    "first_reversal": "मरीजों को सिर्फ उल्टी-दस्त नहीं थे। कई लोग आग में जलने का एहसास, हाथ-पैरों में तेज जलन और डरावने भ्रम बता रहे थे।",
+    "main_reveal": "सबसे मजबूत मेडिकल जवाब एरगॉट है—राई पर उगने वाली फफूंद, जिसके जहरीले तत्व आटे के साथ ब्रेड में पहुंच सकते हैं।",
+    "main_reveal_scene": 9,
+    "open_loops": [
+      {
+        "question": "क्या सभी बीमार लोगों तक एक ही ब्रेड सप्लाई पहुंची थी?",
+        "opens_scene": 1,
+        "partial_scene": 3,
+        "closes_scene": 5
+      },
+      {
+        "question": "क्या यह एरगॉट था, या अनाज में मिला कोई केमिकल?",
+        "opens_scene": 2,
+        "partial_scene": 6,
+        "closes_scene": 9
+      }
+    ]
+  },
+  "beats": [
+    {
+      "n": 1,
+      "title": "रात में कस्बा चीख रहा था",
+      "start": 0.0,
+      "end": 37.3,
+      "visualMode": "ai_image",
+      "visualRole": "experience",
+      "narrativeRole": "hook",
+      "rewardType": "fact",
+      "rewardStrength": 0.96,
+      "questionOut": "एक ही रोटी इतने घरों तक कैसे पहुंची?",
+      "delivery": "hook",
+      "assets": [
+        "image:stock",
+        "image:stock"
+      ]
+    },
+    {
+      "n": 2,
+      "title": "पों-सैं-एस्प्री, अगस्त 1951",
+      "start": 37.05,
+      "end": 80.26,
+      "visualMode": "map",
+      "visualRole": "measurement",
+      "narrativeRole": "context",
+      "rewardType": "partial_answer",
+      "rewardStrength": 0.86,
+      "questionOut": "क्या हर बीमार आदमी ने उसी बेकरी से रोटी ली थी?",
+      "delivery": "calm",
+      "assets": [
+        "image:stock",
+        "image:stock"
+      ]
+    },
+    {
+      "n": 3,
+      "title": "ये साधारण फूड पॉइज़निंग नहीं थी",
+      "start": 80.01,
+      "end": 124.56,
+      "visualMode": "broll",
+      "visualRole": "explanation",
+      "narrativeRole": "discovery",
+      "rewardType": "contradiction",
+      "rewardStrength": 0.9,
+      "questionOut": "कौन-सी चीज़ जलन, डर और भ्रम—तीनों करा सकती थी?",
+      "delivery": "calm",
+      "assets": [
+        "image:stock",
+        "image:stock"
+      ]
+    },
+    {
+      "n": 4,
+      "title": "बेकरी से आगे का रास्ता",
+      "start": 124.31,
+      "end": 168.86,
+      "visualMode": "evidence",
+      "visualRole": "measurement",
+      "narrativeRole": "evidence",
+      "rewardType": "evidence",
+      "rewardStrength": 0.91,
+      "questionOut": "काले दाने सिर्फ फफूंद थे, या पूरा जवाब?",
+      "delivery": "calm",
+      "assets": [
+        "image:stock",
+        "image:stock"
+      ]
+    },
+    {
+      "n": 5,
+      "title": "काला दाना, चौथा सुराग",
+      "start": 168.61,
+      "end": 215.59,
+      "visualMode": "ai_image",
+      "visualRole": "explanation",
+      "narrativeRole": "explanation",
+      "rewardType": "partial_answer",
+      "rewardStrength": 0.91,
+      "questionOut": "क्या इस काले दाने की मात्रा इतनी थी कि 250 लोग बीमार पड़ जाएं?",
+      "delivery": "calm",
+      "assets": [
+        "image:stock",
+        "image:stock"
+      ]
+    },
+    {
+      "n": 6,
+      "title": "लेकिन केस में एक छेद था",
+      "start": 215.34,
+      "end": 257.82,
+      "visualMode": "broll",
+      "visualRole": "experience",
+      "narrativeRole": "reversal",
+      "rewardType": "contradiction",
+      "rewardStrength": 0.93,
+      "questionOut": "किस थ्योरी के पास मरीजों के पूरे पैटर्न का जवाब था?",
+      "delivery": "calm",
+      "assets": [
+        "image:stock",
+        "image:stock"
+      ]
+    },
+    {
+      "n": 7,
+      "title": "सबसे फिल्मी थ्योरी",
+      "start": 257.57,
+      "end": 303.82,
+      "visualMode": "broll",
+      "visualRole": "explanation",
+      "narrativeRole": "reversal",
+      "rewardType": "contradiction",
+      "rewardStrength": 0.94,
+      "questionOut": "अगर गुप्त प्रयोग वाली कहानी हट जाए, तो रोटी के भीतर क्या बचता है?",
+      "delivery": "calm",
+      "assets": [
+        "image:stock",
+        "image:stock"
+      ]
+    },
+    {
+      "n": 8,
+      "title": "लक्षण फिर से देखिए",
+      "start": 303.57,
+      "end": 352.52,
+      "visualMode": "stat",
+      "visualRole": "measurement",
+      "narrativeRole": "comparison",
+      "rewardType": "comparison",
+      "rewardStrength": 0.9,
+      "questionOut": "सबसे मजबूत जवाब सामने आने पर भी केस पूरी तरह बंद क्यों नहीं हुआ?",
+      "delivery": "calm",
+      "assets": [
+        "image:stock",
+        "image:stock"
+      ]
+    },
+    {
+      "n": 9,
+      "title": "सबसे मजबूत जवाब",
+      "start": 352.27,
+      "end": 404.21,
+      "visualMode": "evidence",
+      "visualRole": "explanation",
+      "narrativeRole": "main_reveal",
+      "rewardType": "partial_answer",
+      "rewardStrength": 0.98,
+      "questionOut": "तो फिर रिकॉर्ड इसे 100% बंद केस क्यों नहीं कहता?",
+      "delivery": "reveal",
+      "assets": [
+        "image:stock",
+        "image:stock"
+      ]
+    },
+    {
+      "n": 10,
+      "title": "जो जांच कभी नहीं पकड़ पाई",
+      "start": 403.96,
+      "end": 448.35,
+      "visualMode": "broll",
+      "visualRole": "experience",
+      "narrativeRole": "implication",
+      "rewardType": "consequence",
+      "rewardStrength": 0.87,
+      "questionOut": "इस केस का डरावना सबक आखिर क्या है?",
+      "delivery": "calm",
+      "assets": [
+        "image:stock",
+        "image:stock"
+      ]
+    },
+    {
+      "n": 11,
+      "title": "सबसे साधारण चीज़ का खतरा",
+      "start": 448.1,
+      "end": 490.48,
+      "visualMode": "ai_image",
+      "visualRole": "experience",
+      "narrativeRole": "implication",
+      "rewardType": "consequence",
+      "rewardStrength": 0.9,
+      "questionOut": "तो पों-सैं-एस्प्री की उस रात पर आखिरी फैसला क्या है?",
+      "delivery": "calm",
+      "assets": [
+        "image:stock",
+        "image:stock"
+      ]
+    },
+    {
+      "n": 12,
+      "title": "फैसला: रोटी के भीतर का काला दाना",
+      "start": 490.23,
+      "end": 539.56,
+      "visualMode": "broll",
+      "visualRole": "measurement",
+      "narrativeRole": "conclusion",
+      "rewardType": "fact",
+      "rewardStrength": 0.97,
+      "questionOut": "",
+      "delivery": "calm",
+      "assets": [
+        "image:stock",
+        "image:stock"
+      ]
+    }
+  ]
+}
