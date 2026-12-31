@@ -1,0 +1,232 @@
+{
+  "stamp": "2026-12-31_1249",
+  "title": "समुद्र में गायब हुई नाव 9 साल बाद मिली, पर कब्र में दफ़न कौन था? | Sarah Joe Mystery",
+  "style": "documentary",
+  "retention_plan": {
+    "core_question": "वीरान टापू पर 2,000 मील दूर मिली कब्र में दफ़न स्कॉट मोरमैन की लाश को 1985 से 1988 के बीच किसने दफ़नाया?",
+    "viewer_assumption": "नाव तूफान में बहकर टापू पर जा टकराई होगी और पाँचों दोस्त वहीं प्यास से मर गए होंगे।",
+    "first_reversal": "नाव और कब्र टापू पर 1979 के हादसे के तुरंत बाद नहीं आए; 1985 के आधिकारिक सर्वे में वहाँ कुछ भी नहीं था।",
+    "main_reveal": "1985 की सरकारी जांच में ताओंगी टापू पर कोई नाव या कब्र नहीं थी—यानी स्कॉट मोरमैन को हादसे के 6 से 9 साल बाद वहाँ लाकर दफ़नाया गया था।",
+    "main_reveal_scene": 8,
+    "open_loops": [
+      {
+        "question": "क्या पाँचों दोस्त हादसे के बाद भी कई सालों तक ज़िंदा थे?",
+        "opens_scene": 3,
+        "partial_scene": 6,
+        "closes_scene": 9
+      },
+      {
+        "question": "कब्र के अंदर मिली कागज और पन्नी की पत्तियों का क्या राज था?",
+        "opens_scene": 5,
+        "partial_scene": 7,
+        "closes_scene": 11
+      }
+    ]
+  },
+  "beats": [
+    {
+      "n": 1,
+      "title": "बिना निशान की गुमशुदगी",
+      "start": 0.0,
+      "end": 41.78,
+      "visualMode": "ai_image",
+      "visualRole": "experience",
+      "narrativeRole": "hook",
+      "rewardType": "fact",
+      "rewardStrength": 0.8,
+      "questionOut": "आखिर 9 साल बाद 2,300 मील दूर ऐसा क्या मिला जिसने सबको हैरान कर दिया?",
+      "delivery": "hook",
+      "assets": [
+        "image:stock",
+        "image:stock"
+      ]
+    },
+    {
+      "n": 2,
+      "title": "माउई का वो शांत रविवार",
+      "start": 41.53,
+      "end": 85.83,
+      "visualMode": "map",
+      "visualRole": "explanation",
+      "narrativeRole": "context",
+      "rewardType": "evidence",
+      "rewardStrength": 0.7,
+      "questionOut": "क्या कोस्ट गार्ड की विशाल सर्च टीम को नाव का कोई निशान मिला?",
+      "delivery": "calm",
+      "assets": [
+        "image:stock",
+        "image:stock"
+      ]
+    },
+    {
+      "n": 3,
+      "title": "सबसे बड़ा सर्च ऑपरेशन",
+      "start": 85.58,
+      "end": 127.52,
+      "visualMode": "broll",
+      "visualRole": "measurement",
+      "narrativeRole": "escalation",
+      "rewardType": "scale",
+      "rewardStrength": 0.7,
+      "questionOut": "क्या 9 साल तक यह केस सचमुच पूरी तरह बंद रहा?",
+      "delivery": "calm",
+      "assets": [
+        "image:stock",
+        "image:stock"
+      ]
+    },
+    {
+      "n": 4,
+      "title": "2,300 मील दूर एक खोज",
+      "start": 127.27,
+      "end": 179.52,
+      "visualMode": "map",
+      "visualRole": "explanation",
+      "narrativeRole": "discovery",
+      "rewardType": "visual_reveal",
+      "rewardStrength": 0.9,
+      "questionOut": "इतनी छोटी नाव 2,300 मील का समुद्री रास्ता पार करके वहां कैसे पहुंची?",
+      "delivery": "reveal",
+      "assets": [
+        "image:stock",
+        "image:stock"
+      ]
+    },
+    {
+      "n": 5,
+      "title": "रेत में बनी एक कब्र",
+      "start": 179.27,
+      "end": 218.79,
+      "visualMode": "ai_image",
+      "visualRole": "experience",
+      "narrativeRole": "evidence",
+      "rewardType": "evidence",
+      "rewardStrength": 0.8,
+      "questionOut": "कब्र में दफ़न वह इंसान पाँचों दोस्तों में से कौन था?",
+      "delivery": "calm",
+      "assets": [
+        "image:stock",
+        "image:stock"
+      ]
+    },
+    {
+      "n": 6,
+      "title": "पहचान और पहला सवाल",
+      "start": 218.54,
+      "end": 249.78,
+      "visualMode": "broll",
+      "visualRole": "explanation",
+      "narrativeRole": "reversal",
+      "rewardType": "contradiction",
+      "rewardStrength": 0.85,
+      "questionOut": "अगर स्कॉट खुद को दफ़ना नहीं सकता था, तो टापू पर उसके साथ कौन मौजूद था?",
+      "delivery": "calm",
+      "assets": [
+        "image:stock",
+        "image:stock"
+      ]
+    },
+    {
+      "n": 7,
+      "title": "कब्र का अजीब रिचुअल",
+      "start": 249.53,
+      "end": 291.3,
+      "visualMode": "ai_image",
+      "visualRole": "experience",
+      "narrativeRole": "evidence",
+      "rewardType": "evidence",
+      "rewardStrength": 0.8,
+      "questionOut": "क्या विदेशी मछुआरों ने कब्र बनाई थी, या सच इससे भी ज़्यादा जटिल था?",
+      "delivery": "calm",
+      "assets": [
+        "image:stock",
+        "image:stock"
+      ]
+    },
+    {
+      "n": 8,
+      "title": "1985 का रिकॉर्ड: टाइमलाइन का मोड़",
+      "start": 291.05,
+      "end": 336.17,
+      "visualMode": "evidence",
+      "visualRole": "explanation",
+      "narrativeRole": "main_reveal",
+      "rewardType": "fact",
+      "rewardStrength": 1.0,
+      "questionOut": "अगर 1985 तक वहां कुछ नहीं था, तो नाव और कब्र 1985 के बाद वहां कैसे आए?",
+      "delivery": "reveal",
+      "assets": [
+        "image:stock",
+        "image:stock"
+      ]
+    },
+    {
+      "n": 9,
+      "title": "नामुमकिन गणित",
+      "start": 335.92,
+      "end": 374.81,
+      "visualMode": "stat",
+      "visualRole": "measurement",
+      "narrativeRole": "reversal",
+      "rewardType": "contradiction",
+      "rewardStrength": 0.9,
+      "questionOut": "क्या स्कॉट मोरमैन हादसे के सालों बाद तक ज़िंदा था, या किसी ने उसकी लाश को वहाँ पहुँचाया?",
+      "delivery": "calm",
+      "assets": [
+        "image:stock",
+        "image:stock"
+      ]
+    },
+    {
+      "n": 10,
+      "title": "लापता चार दोस्त",
+      "start": 374.56,
+      "end": 412.01,
+      "visualMode": "broll",
+      "visualRole": "experience",
+      "narrativeRole": "evidence",
+      "rewardType": "partial_answer",
+      "rewardStrength": 0.7,
+      "questionOut": "क्या जांच एजेंसियां किसी नतीजे पर पहुंच सकीं?",
+      "delivery": "calm",
+      "assets": [
+        "image:stock",
+        "image:stock"
+      ]
+    },
+    {
+      "n": 11,
+      "title": "सबसे मज़बूत थ्योरी",
+      "start": 411.76,
+      "end": 445.61,
+      "visualMode": "ai_image",
+      "visualRole": "explanation",
+      "narrativeRole": "comparison",
+      "rewardType": "contradiction",
+      "rewardStrength": 0.8,
+      "questionOut": "क्या यह रहस्य कभी सुलझ पाएगा?",
+      "delivery": "calm",
+      "assets": [
+        "image:stock",
+        "image:stock"
+      ]
+    },
+    {
+      "n": 12,
+      "title": "अनसुलझा सवाल",
+      "start": 445.36,
+      "end": 478.58,
+      "visualMode": "broll",
+      "visualRole": "experience",
+      "narrativeRole": "conclusion",
+      "rewardType": "fact",
+      "rewardStrength": 0.85,
+      "questionOut": "",
+      "delivery": "calm",
+      "assets": [
+        "image:stock",
+        "image:stock"
+      ]
+    }
+  ]
+}
